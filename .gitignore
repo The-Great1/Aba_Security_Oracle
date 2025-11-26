@@ -88,3 +88,4 @@ docker-compose.*.yml
 # Custom: keep CSV/.graphml tracked unless you want them ignored (remove these lines to ignore)
 # data/*.csv
 # data/*.graphml
+data/aba_roads.graphml
