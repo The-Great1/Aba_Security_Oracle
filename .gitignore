@@ -1,0 +1,90 @@
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / build artifacts
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Packaging
+*.egg
+*.whl
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / editor
+.vscode/
+.idea/
+*.suo
+*.sln
+*.user
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing / coverage
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+
+# Type checkers / caches
+.mypy_cache/
+.pytype/
+
+# Logs and temp files
+*.log
+logs/
+tmp/
+temp/
+
+# Environment / secrets
+.env
+brain/.env
+.env.local
+.env.*.local
+secrets.json
+
+# Generated outputs, reports and maps
+reports/
+maps/
+reports/*.pdf
+maps/*.html
+
+# Large / binary data and caches (ignore if you store sample data in repo)
+data/*.sqlite
+data/*.db
+data/*.parquet
+data/*.pickle
+data/*.tar
+data/*.tar.gz
+data/*.zip
+
+# GIS / binary caches
+*.cache
+*.gpkg
+
+# Node / other (if present)
+node_modules/
+
+# Local docker / dev overrides
+docker-compose.override.yml
+docker-compose.*.yml
+
+# Custom: keep CSV/.graphml tracked unless you want them ignored (remove these lines to ignore)
+# data/*.csv
+# data/*.graphml
