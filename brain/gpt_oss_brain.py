@@ -1,10 +1,29 @@
-import google.generativeai as genai
-import json
-import requests
 import os
+from dotenv import load_dotenv
 
-from dotenv import load_dotenv; load_dotenv()
-genai.configure(api_key=os.environ.get("GEMINI_API_KEY"))
+# try Streamlit secrets first (when running on Streamlit Cloud)
+def _get_api_key():
+    try:
+        import streamlit as st
+        if "GEMINI_API_KEY" in st.secrets:
+            return st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        pass
+
+    # then env var
+    if os.environ.get("GEMINI_API_KEY"):
+        return os.environ["GEMINI_API_KEY"]
+
+    # finally local .env (development only)
+    load_dotenv()
+    return os.environ.get("GEMINI_API_KEY")
+
+API_KEY = _get_api_key()
+if not API_KEY:
+    raise RuntimeError("GEMINI_API_KEY not found. Set it in Streamlit Secrets or environment variables.")
+
+import google.generativeai as genai
+genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel('gemini-2.5-flash')
 
 def run_gpt_oss_brain(query):
