@@ -1,0 +1,3695 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a51c37aaa8b304ca0d433eaec2d068d6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                bottom: 30px; right: 30px; width: 15%; max-width: 260px; height: auto; 
+                background-color: rgba(255,255,255,0.95); border:1px solid grey; z-index:9999; 
+                font-size:10px; padding: 8px; border-radius: 5px; box-shadow: 2px 2px 6px rgba(0,0,0,0.2);">
+        <p style="margin: 0 0 6px 0; font-weight: bold; font-size: 11px;">Aba Security Oracle</p>
+        
+        <div style="margin: 5px 0;">
+            <i style="background: linear-gradient(to right, blue, cyan); width: 12px; height: 12px; display: inline-block; margin-right: 5px; border-radius: 2px;"></i>
+            <span>Heatmap (Density)</span>
+        </div>
+        
+        <div style="margin: 5px 0;">
+            <i style="background: orange; width: 12px; height: 12px; display: inline-block; margin-right: 5px; border-radius: 50%;"></i>
+            <span>Security Gaps</span>
+        </div>
+        
+        <div style="margin: 5px 0;">
+            <i style="background: blue; width: 20px; height: 3px; display: inline-block; margin-right: 5px; vertical-align: middle;"></i>
+            <span>Escape Routes</span>
+        </div>
+        
+        <div style="margin: 5px 0;">
+            <i style="background: red; width: 12px; height: 12px; display: inline-block; margin-right: 5px; border-radius: 50%; border: 1px solid darkred;"></i>
+            <span>Hotspots</span>
+        </div>
+        
+        <hr style="margin: 8px 0; border: none; border-top: 1px solid #ccc;">
+        <p style="margin: 2px 0; font-size: 10px; color: #666;">
+            <b>Gaps:</b> 142 | <b>Routes:</b> 3
+        </p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_a51c37aaa8b304ca0d433eaec2d068d6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a51c37aaa8b304ca0d433eaec2d068d6 = L.map(
+                "map_a51c37aaa8b304ca0d433eaec2d068d6",
+                {
+                    center: [5.107, 7.369],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_fe3b3ff95b370ad1913b52e95894b9cd = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_fe3b3ff95b370ad1913b52e95894b9cd.addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+            var heat_map_b16f6d81f8eea6ad6370c311cafbdd4b = L.heatLayer(
+                [[5.107, 7.369], [5.08, 7.35], [5.127, 7.357], [5.125, 7.361], [5.131, 7.35], [5.14, 7.356], [5.119, 7.359], [5.125, 7.358], [5.107, 7.378], [5.117, 7.356], [5.115, 7.354], [5.137, 7.355], [5.145, 7.348], [5.095, 7.373], [5.095, 7.373], [5.092, 7.374], [5.095, 7.369], [5.092, 7.371], [5.13, 7.368], [5.123, 7.365], [5.103, 7.393], [5.096, 7.375], [5.054, 7.354], [5.099, 7.372], [5.099, 7.354], [5.138, 7.351], [5.11, 7.431], [5.112, 7.405], [5.124, 7.388], [5.116, 7.354], [5.117, 7.386], [5.117, 7.357], [5.133, 7.36], [5.144, 7.344], [5.143, 7.351], [5.14, 7.348], [5.1172, 7.3615], [5.1203, 7.3421], [5.1203, 7.3421], [5.1604, 7.3361], [5.0814, 7.3308], [5.1236, 7.3998], [5.0814, 7.3308], [5.1045, 7.3421], [5.1172, 7.3615], [5.1203, 7.3421], [5.1635, 7.3759], [5.1172, 7.3615], [5.1172, 7.3615], [5.1262, 7.3984], [5.1203, 7.3421], [5.1735, 7.3661], [5.1735, 7.3661], [5.1735, 7.3661], [5.1203, 7.3421], [5.1635, 7.3759], [5.0814, 7.3308], [5.0814, 7.3308], [5.1228, 7.3391], [5.1322, 7.3678], [5.1604, 7.3361], [5.0814, 7.3308], [5.1236, 7.3998], [5.1604, 7.3361], [5.1635, 7.3759], [5.0814, 7.3308], [5.1735, 7.3661], [5.1635, 7.3759], [5.1635, 7.3759], [5.1228, 7.3391], [5.0814, 7.3308], [5.1635, 7.3759], [5.1635, 7.3759], [5.1228, 7.3391], [5.1635, 7.3759], [5.1236, 7.3998], [5.1236, 7.3998], [5.1735, 7.3661], [5.1203, 7.3421], [5.1652, 7.3742], [5.1604, 7.3361], [5.1203, 7.3421], [5.1203, 7.3421], [5.1203, 7.3421], [5.1604, 7.3361], [5.1604, 7.3361], [5.1604, 7.3361], [5.1228, 7.3391], [5.103, 7.366], [5.112, 7.373], [5.0985, 7.3575], [5.099, 7.35], [5.11, 7.365], [5.1065, 7.3705], [5.105, 7.355], [5.108, 7.368], [5.1075, 7.362], [5.12, 7.38], [5.1085, 7.3655], [5.09, 7.35], [5.115, 7.375], [5.109, 7.36], [5.118, 7.372], [5.106, 7.369], [5.107, 7.361], [5.0995, 7.357], [5.111, 7.37], [5.08, 7.34], [5.1055, 7.3655], [5.1045, 7.3625], [5.13, 7.39], [5.115, 7.38], [5.107, 7.364], [5.1125, 7.3735], [5.106, 7.368], [5.108, 7.367], [5.121, 7.381], [5.12, 7.37], [5.099, 7.36], [5.1, 7.35], [5.1035, 7.367], [5.092, 7.352], [5.1185, 7.374], [5.11, 7.36], [5.095, 7.348], [5.1065, 7.3635], [5.091, 7.351], [5.1, 7.34], [5.093, 7.352], [5.094, 7.353], [5.1075, 7.3645], [5.102, 7.3665], [5.115, 7.37], [5.098, 7.35], [5.1205, 7.3815], [5.109, 7.368], [5.107, 7.364], [5.108, 7.365], [5.111, 7.361], [5.099, 7.34], [5.104, 7.3675], [5.1062952, 7.3668607]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 15,
+  "blur": 15,
+}
+            );
+        
+    
+            heat_map_b16f6d81f8eea6ad6370c311cafbdd4b.addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+            var circle_marker_df09cf20fab2e1ba84f6476a0b0e4d9d = L.circleMarker(
+                [5.107, 7.369],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f6755f4df6e42b061feba5130c92c266 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ec6a4cee4a90b99e621fdb2111a50c9 = $(`<div id="html_7ec6a4cee4a90b99e621fdb2111a50c9" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_f6755f4df6e42b061feba5130c92c266.setContent(html_7ec6a4cee4a90b99e621fdb2111a50c9);
+            
+        
+
+        circle_marker_df09cf20fab2e1ba84f6476a0b0e4d9d.bindPopup(popup_f6755f4df6e42b061feba5130c92c266)
+        ;
+
+        
+    
+    
+            var circle_marker_664b324a36cc037940f0e95ac6b67011 = L.circleMarker(
+                [5.08, 7.35],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_96c962c611fa923b807ee49ddd64424c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_90b6a12e92dbc6a8b5b687f1bfa93635 = $(`<div id="html_90b6a12e92dbc6a8b5b687f1bfa93635" style="width: 100.0%; height: 100.0%;">Vandalism</div>`)[0];
+                popup_96c962c611fa923b807ee49ddd64424c.setContent(html_90b6a12e92dbc6a8b5b687f1bfa93635);
+            
+        
+
+        circle_marker_664b324a36cc037940f0e95ac6b67011.bindPopup(popup_96c962c611fa923b807ee49ddd64424c)
+        ;
+
+        
+    
+    
+            var circle_marker_2569aa847b107d3786db5754bb3f2719 = L.circleMarker(
+                [5.127, 7.357],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_465bb67c2d8ad63fdac5c59916e322f8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a339fa142f7758822b0a596d95665379 = $(`<div id="html_a339fa142f7758822b0a596d95665379" style="width: 100.0%; height: 100.0%;">kidnap</div>`)[0];
+                popup_465bb67c2d8ad63fdac5c59916e322f8.setContent(html_a339fa142f7758822b0a596d95665379);
+            
+        
+
+        circle_marker_2569aa847b107d3786db5754bb3f2719.bindPopup(popup_465bb67c2d8ad63fdac5c59916e322f8)
+        ;
+
+        
+    
+    
+            var circle_marker_134abf5bcae01946e79e7ae16a853d5f = L.circleMarker(
+                [5.125, 7.361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_84e8b3e54c4fe2b6d26d1d029e3418c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_997df5c9c1da6345c8dd5412d5932a8f = $(`<div id="html_997df5c9c1da6345c8dd5412d5932a8f" style="width: 100.0%; height: 100.0%;">buglary</div>`)[0];
+                popup_84e8b3e54c4fe2b6d26d1d029e3418c4.setContent(html_997df5c9c1da6345c8dd5412d5932a8f);
+            
+        
+
+        circle_marker_134abf5bcae01946e79e7ae16a853d5f.bindPopup(popup_84e8b3e54c4fe2b6d26d1d029e3418c4)
+        ;
+
+        
+    
+    
+            var circle_marker_91dd2d78bf8dcbc351f12b1fa3c25059 = L.circleMarker(
+                [5.131, 7.35],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_114aad19ee32bb800ad13c6f92e522d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_395d61394c817b6d6ab9195acc052c34 = $(`<div id="html_395d61394c817b6d6ab9195acc052c34" style="width: 100.0%; height: 100.0%;">Car theft</div>`)[0];
+                popup_114aad19ee32bb800ad13c6f92e522d3.setContent(html_395d61394c817b6d6ab9195acc052c34);
+            
+        
+
+        circle_marker_91dd2d78bf8dcbc351f12b1fa3c25059.bindPopup(popup_114aad19ee32bb800ad13c6f92e522d3)
+        ;
+
+        
+    
+    
+            var circle_marker_e73bcc579183ecfea9761aaa792d118c = L.circleMarker(
+                [5.14, 7.356],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_d09492f25d21effda637b7a2cb8c36a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_71072221197e23f96da45dac7ee69e77 = $(`<div id="html_71072221197e23f96da45dac7ee69e77" style="width: 100.0%; height: 100.0%;">Cyber crime </div>`)[0];
+                popup_d09492f25d21effda637b7a2cb8c36a8.setContent(html_71072221197e23f96da45dac7ee69e77);
+            
+        
+
+        circle_marker_e73bcc579183ecfea9761aaa792d118c.bindPopup(popup_d09492f25d21effda637b7a2cb8c36a8)
+        ;
+
+        
+    
+    
+            var circle_marker_35a75732e0cc68f59476b32c57642dee = L.circleMarker(
+                [5.119, 7.359],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_a2d2c3e4cb7a4cea953e751371566a85 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_769d44c036cb1dd7bc227f82dad43b17 = $(`<div id="html_769d44c036cb1dd7bc227f82dad43b17" style="width: 100.0%; height: 100.0%;">Vandalism</div>`)[0];
+                popup_a2d2c3e4cb7a4cea953e751371566a85.setContent(html_769d44c036cb1dd7bc227f82dad43b17);
+            
+        
+
+        circle_marker_35a75732e0cc68f59476b32c57642dee.bindPopup(popup_a2d2c3e4cb7a4cea953e751371566a85)
+        ;
+
+        
+    
+    
+            var circle_marker_08a45195e22dca554067dccc6f1d450f = L.circleMarker(
+                [5.125, 7.358],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_9b296247279a3516d4059b589937350e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_72b3a52f3432c4ad0183bab484ed5419 = $(`<div id="html_72b3a52f3432c4ad0183bab484ed5419" style="width: 100.0%; height: 100.0%;">Petty Theft</div>`)[0];
+                popup_9b296247279a3516d4059b589937350e.setContent(html_72b3a52f3432c4ad0183bab484ed5419);
+            
+        
+
+        circle_marker_08a45195e22dca554067dccc6f1d450f.bindPopup(popup_9b296247279a3516d4059b589937350e)
+        ;
+
+        
+    
+    
+            var circle_marker_da5dfcf4f1f531aeeeb1dc80d42d369a = L.circleMarker(
+                [5.107, 7.378],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_77236d5f01223a0d1a1c35140149c2e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ffe25fa850fe6b2520eb43f82e42dafb = $(`<div id="html_ffe25fa850fe6b2520eb43f82e42dafb" style="width: 100.0%; height: 100.0%;">Murder</div>`)[0];
+                popup_77236d5f01223a0d1a1c35140149c2e0.setContent(html_ffe25fa850fe6b2520eb43f82e42dafb);
+            
+        
+
+        circle_marker_da5dfcf4f1f531aeeeb1dc80d42d369a.bindPopup(popup_77236d5f01223a0d1a1c35140149c2e0)
+        ;
+
+        
+    
+    
+            var circle_marker_d2e84b7239b22ecf8c377c9cc60df8f9 = L.circleMarker(
+                [5.117, 7.356],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_01c021981e2cfaffb66af1a58ba3d5cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9c1f9768f5263d7252f66296b8fb7bf4 = $(`<div id="html_9c1f9768f5263d7252f66296b8fb7bf4" style="width: 100.0%; height: 100.0%;">Buglary</div>`)[0];
+                popup_01c021981e2cfaffb66af1a58ba3d5cb.setContent(html_9c1f9768f5263d7252f66296b8fb7bf4);
+            
+        
+
+        circle_marker_d2e84b7239b22ecf8c377c9cc60df8f9.bindPopup(popup_01c021981e2cfaffb66af1a58ba3d5cb)
+        ;
+
+        
+    
+    
+            var circle_marker_72c1cb198f36ab18a9b0cd2cf01ef906 = L.circleMarker(
+                [5.115, 7.354],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_33d8621697debe44748e10233e930f04 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_957ec735a8ce9bc9de824c356a45b745 = $(`<div id="html_957ec735a8ce9bc9de824c356a45b745" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_33d8621697debe44748e10233e930f04.setContent(html_957ec735a8ce9bc9de824c356a45b745);
+            
+        
+
+        circle_marker_72c1cb198f36ab18a9b0cd2cf01ef906.bindPopup(popup_33d8621697debe44748e10233e930f04)
+        ;
+
+        
+    
+    
+            var circle_marker_4e72d4706ab2bb16ad043d1fcb590674 = L.circleMarker(
+                [5.137, 7.355],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_3312c07b7ab8e74fc8b08e295270b023 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4eaa536c0ae2f37e978ab240de8205e7 = $(`<div id="html_4eaa536c0ae2f37e978ab240de8205e7" style="width: 100.0%; height: 100.0%;">Kidnapping</div>`)[0];
+                popup_3312c07b7ab8e74fc8b08e295270b023.setContent(html_4eaa536c0ae2f37e978ab240de8205e7);
+            
+        
+
+        circle_marker_4e72d4706ab2bb16ad043d1fcb590674.bindPopup(popup_3312c07b7ab8e74fc8b08e295270b023)
+        ;
+
+        
+    
+    
+            var circle_marker_e4d5338392af1fb7b4605dd6b310ea8b = L.circleMarker(
+                [5.145, 7.348],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_1eb413c0d7b704460e95dff5fd7bd207 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0d4727f401146f8f12f7ffeeb4ed6184 = $(`<div id="html_0d4727f401146f8f12f7ffeeb4ed6184" style="width: 100.0%; height: 100.0%;">Extortion</div>`)[0];
+                popup_1eb413c0d7b704460e95dff5fd7bd207.setContent(html_0d4727f401146f8f12f7ffeeb4ed6184);
+            
+        
+
+        circle_marker_e4d5338392af1fb7b4605dd6b310ea8b.bindPopup(popup_1eb413c0d7b704460e95dff5fd7bd207)
+        ;
+
+        
+    
+    
+            var circle_marker_9a048ee3eb8d64497d3aad528dece943 = L.circleMarker(
+                [5.095, 7.373],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_4a99cfbd31c6c85c99c9ab1733f860a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8cc16e26e7770d009b2dd65c09960eba = $(`<div id="html_8cc16e26e7770d009b2dd65c09960eba" style="width: 100.0%; height: 100.0%;">Car theft</div>`)[0];
+                popup_4a99cfbd31c6c85c99c9ab1733f860a6.setContent(html_8cc16e26e7770d009b2dd65c09960eba);
+            
+        
+
+        circle_marker_9a048ee3eb8d64497d3aad528dece943.bindPopup(popup_4a99cfbd31c6c85c99c9ab1733f860a6)
+        ;
+
+        
+    
+    
+            var circle_marker_11c1875ab2dd64ba6076578c06669894 = L.circleMarker(
+                [5.095, 7.373],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_5d16edc94866a2b5b602e8b7ac361db3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_90d48bee60af0f81c4649c7f89a0c529 = $(`<div id="html_90d48bee60af0f81c4649c7f89a0c529" style="width: 100.0%; height: 100.0%;">Cult clash</div>`)[0];
+                popup_5d16edc94866a2b5b602e8b7ac361db3.setContent(html_90d48bee60af0f81c4649c7f89a0c529);
+            
+        
+
+        circle_marker_11c1875ab2dd64ba6076578c06669894.bindPopup(popup_5d16edc94866a2b5b602e8b7ac361db3)
+        ;
+
+        
+    
+    
+            var circle_marker_39555107dde10918aa1defc36acb4559 = L.circleMarker(
+                [5.092, 7.374],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_30ecaf76f597bdefb57cfa0323bee9b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_095a4774608ff72ec63bbf49d81ac9cd = $(`<div id="html_095a4774608ff72ec63bbf49d81ac9cd" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_30ecaf76f597bdefb57cfa0323bee9b2.setContent(html_095a4774608ff72ec63bbf49d81ac9cd);
+            
+        
+
+        circle_marker_39555107dde10918aa1defc36acb4559.bindPopup(popup_30ecaf76f597bdefb57cfa0323bee9b2)
+        ;
+
+        
+    
+    
+            var circle_marker_93eb4de0514a7e6ead9f172282ccf5cd = L.circleMarker(
+                [5.095, 7.369],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_4628f7a2bdd8de4c36910b3da0261dc3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0ebfad7a15bac756f1cee762a0b88e3b = $(`<div id="html_0ebfad7a15bac756f1cee762a0b88e3b" style="width: 100.0%; height: 100.0%;">Violent extortion</div>`)[0];
+                popup_4628f7a2bdd8de4c36910b3da0261dc3.setContent(html_0ebfad7a15bac756f1cee762a0b88e3b);
+            
+        
+
+        circle_marker_93eb4de0514a7e6ead9f172282ccf5cd.bindPopup(popup_4628f7a2bdd8de4c36910b3da0261dc3)
+        ;
+
+        
+    
+    
+            var circle_marker_b8acee55355db713681a4908c9c76744 = L.circleMarker(
+                [5.092, 7.371],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_5527e8a0fe433396af94a8e3799e7d79 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7c09c31258c3464c1d93637c3d5ba54 = $(`<div id="html_a7c09c31258c3464c1d93637c3d5ba54" style="width: 100.0%; height: 100.0%;">Tricycle theft</div>`)[0];
+                popup_5527e8a0fe433396af94a8e3799e7d79.setContent(html_a7c09c31258c3464c1d93637c3d5ba54);
+            
+        
+
+        circle_marker_b8acee55355db713681a4908c9c76744.bindPopup(popup_5527e8a0fe433396af94a8e3799e7d79)
+        ;
+
+        
+    
+    
+            var circle_marker_1f06bbaad61e65248072fdfbdb6e64dd = L.circleMarker(
+                [5.13, 7.368],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f8a17621f0441b85f69b8c316c9c1a24 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0d68cd3a7108a86db46ba4aeaa259d19 = $(`<div id="html_0d68cd3a7108a86db46ba4aeaa259d19" style="width: 100.0%; height: 100.0%;">child theft</div>`)[0];
+                popup_f8a17621f0441b85f69b8c316c9c1a24.setContent(html_0d68cd3a7108a86db46ba4aeaa259d19);
+            
+        
+
+        circle_marker_1f06bbaad61e65248072fdfbdb6e64dd.bindPopup(popup_f8a17621f0441b85f69b8c316c9c1a24)
+        ;
+
+        
+    
+    
+            var circle_marker_ebccec073732f871af9f4ee80f3a50aa = L.circleMarker(
+                [5.123, 7.365],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2830f7bebb0847cb48baad4f6efbd5fc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_087ab674d78f639ad3dfacd2ff6d599c = $(`<div id="html_087ab674d78f639ad3dfacd2ff6d599c" style="width: 100.0%; height: 100.0%;">Vandalism</div>`)[0];
+                popup_2830f7bebb0847cb48baad4f6efbd5fc.setContent(html_087ab674d78f639ad3dfacd2ff6d599c);
+            
+        
+
+        circle_marker_ebccec073732f871af9f4ee80f3a50aa.bindPopup(popup_2830f7bebb0847cb48baad4f6efbd5fc)
+        ;
+
+        
+    
+    
+            var circle_marker_b77595481d35e4946f592c0f76d7617c = L.circleMarker(
+                [5.103, 7.393],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_448de6a00c9def2469e3904e3ab5a374 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2043d65a8727971fdccb9068e8c78a42 = $(`<div id="html_2043d65a8727971fdccb9068e8c78a42" style="width: 100.0%; height: 100.0%;">Pickpocketting</div>`)[0];
+                popup_448de6a00c9def2469e3904e3ab5a374.setContent(html_2043d65a8727971fdccb9068e8c78a42);
+            
+        
+
+        circle_marker_b77595481d35e4946f592c0f76d7617c.bindPopup(popup_448de6a00c9def2469e3904e3ab5a374)
+        ;
+
+        
+    
+    
+            var circle_marker_cce6520cd843d7786ed01b21195ea7c1 = L.circleMarker(
+                [5.096, 7.375],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_9862f97c51dab05504e063d98215228f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f1fdc68819583d85262a6e271371034c = $(`<div id="html_f1fdc68819583d85262a6e271371034c" style="width: 100.0%; height: 100.0%;">Car snatching</div>`)[0];
+                popup_9862f97c51dab05504e063d98215228f.setContent(html_f1fdc68819583d85262a6e271371034c);
+            
+        
+
+        circle_marker_cce6520cd843d7786ed01b21195ea7c1.bindPopup(popup_9862f97c51dab05504e063d98215228f)
+        ;
+
+        
+    
+    
+            var circle_marker_98c68ddd938c6bf4422a4c8e4a749eb5 = L.circleMarker(
+                [5.054, 7.354],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_182abb7d4e533b23fd9966101d7ef5ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d17eb3a6f4deaca9f010691443d32f83 = $(`<div id="html_d17eb3a6f4deaca9f010691443d32f83" style="width: 100.0%; height: 100.0%;">Extortion</div>`)[0];
+                popup_182abb7d4e533b23fd9966101d7ef5ef.setContent(html_d17eb3a6f4deaca9f010691443d32f83);
+            
+        
+
+        circle_marker_98c68ddd938c6bf4422a4c8e4a749eb5.bindPopup(popup_182abb7d4e533b23fd9966101d7ef5ef)
+        ;
+
+        
+    
+    
+            var circle_marker_e7d23d6b5f59d6ca309f7193fde2e7b3 = L.circleMarker(
+                [5.099, 7.372],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_9a9f17c5f225cb657f54f48bfa3265cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2efb4fe4e3304586884132f048a9e2d7 = $(`<div id="html_2efb4fe4e3304586884132f048a9e2d7" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_9a9f17c5f225cb657f54f48bfa3265cd.setContent(html_2efb4fe4e3304586884132f048a9e2d7);
+            
+        
+
+        circle_marker_e7d23d6b5f59d6ca309f7193fde2e7b3.bindPopup(popup_9a9f17c5f225cb657f54f48bfa3265cd)
+        ;
+
+        
+    
+    
+            var circle_marker_6a3dc53d840062e96d594510904732a3 = L.circleMarker(
+                [5.099, 7.354],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_cdea6d5b57f056a5c40aab9f08cc0a7d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b864bc246e0b17eb955e02339a535a9f = $(`<div id="html_b864bc246e0b17eb955e02339a535a9f" style="width: 100.0%; height: 100.0%;">Shoot out</div>`)[0];
+                popup_cdea6d5b57f056a5c40aab9f08cc0a7d.setContent(html_b864bc246e0b17eb955e02339a535a9f);
+            
+        
+
+        circle_marker_6a3dc53d840062e96d594510904732a3.bindPopup(popup_cdea6d5b57f056a5c40aab9f08cc0a7d)
+        ;
+
+        
+    
+    
+            var circle_marker_b619ed5e8ccc586ef1b73c77f8a79a05 = L.circleMarker(
+                [5.138, 7.351],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_0cd08ea2449e72831113284f404cb18a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1c8170b819c73a15ee45ad719a909c06 = $(`<div id="html_1c8170b819c73a15ee45ad719a909c06" style="width: 100.0%; height: 100.0%;">Substance possession</div>`)[0];
+                popup_0cd08ea2449e72831113284f404cb18a.setContent(html_1c8170b819c73a15ee45ad719a909c06);
+            
+        
+
+        circle_marker_b619ed5e8ccc586ef1b73c77f8a79a05.bindPopup(popup_0cd08ea2449e72831113284f404cb18a)
+        ;
+
+        
+    
+    
+            var circle_marker_f7c76b65f910756d2dd34527cb3d91ce = L.circleMarker(
+                [5.11, 7.431],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_371d5127788db96e93db2761c7d81cc9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eb9b971f35d122091419151df2c270da = $(`<div id="html_eb9b971f35d122091419151df2c270da" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_371d5127788db96e93db2761c7d81cc9.setContent(html_eb9b971f35d122091419151df2c270da);
+            
+        
+
+        circle_marker_f7c76b65f910756d2dd34527cb3d91ce.bindPopup(popup_371d5127788db96e93db2761c7d81cc9)
+        ;
+
+        
+    
+    
+            var circle_marker_55b5f4810b55e47cf4c88c547d05d8a7 = L.circleMarker(
+                [5.112, 7.405],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_28802d2e58dac69e8bb06b4235ea217e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_379f7fee6010197d0e130375012ba826 = $(`<div id="html_379f7fee6010197d0e130375012ba826" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_28802d2e58dac69e8bb06b4235ea217e.setContent(html_379f7fee6010197d0e130375012ba826);
+            
+        
+
+        circle_marker_55b5f4810b55e47cf4c88c547d05d8a7.bindPopup(popup_28802d2e58dac69e8bb06b4235ea217e)
+        ;
+
+        
+    
+    
+            var circle_marker_3e8f9420391da967f3def5ed3134985d = L.circleMarker(
+                [5.124, 7.388],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_ee97753d2fda5a51c9509334a753d3ea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8e85e3a3a4148eb744bc26fad34d703b = $(`<div id="html_8e85e3a3a4148eb744bc26fad34d703b" style="width: 100.0%; height: 100.0%;">Shoplifting</div>`)[0];
+                popup_ee97753d2fda5a51c9509334a753d3ea.setContent(html_8e85e3a3a4148eb744bc26fad34d703b);
+            
+        
+
+        circle_marker_3e8f9420391da967f3def5ed3134985d.bindPopup(popup_ee97753d2fda5a51c9509334a753d3ea)
+        ;
+
+        
+    
+    
+            var circle_marker_3115156b3c6f275c90ab90f784d5d1be = L.circleMarker(
+                [5.116, 7.354],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_c6f378a1046868aa45b7d4a16931c193 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c92f65c5a91052a711525e910be08084 = $(`<div id="html_c92f65c5a91052a711525e910be08084" style="width: 100.0%; height: 100.0%;">Tricycle theft</div>`)[0];
+                popup_c6f378a1046868aa45b7d4a16931c193.setContent(html_c92f65c5a91052a711525e910be08084);
+            
+        
+
+        circle_marker_3115156b3c6f275c90ab90f784d5d1be.bindPopup(popup_c6f378a1046868aa45b7d4a16931c193)
+        ;
+
+        
+    
+    
+            var circle_marker_860c24936192cdeee5365585eec9b767 = L.circleMarker(
+                [5.117, 7.386],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_981c95b93bf295453bb412b9c09fe70c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63ba13fd1086f947e3b244b573e1eeaf = $(`<div id="html_63ba13fd1086f947e3b244b573e1eeaf" style="width: 100.0%; height: 100.0%;">POS Fraud</div>`)[0];
+                popup_981c95b93bf295453bb412b9c09fe70c.setContent(html_63ba13fd1086f947e3b244b573e1eeaf);
+            
+        
+
+        circle_marker_860c24936192cdeee5365585eec9b767.bindPopup(popup_981c95b93bf295453bb412b9c09fe70c)
+        ;
+
+        
+    
+    
+            var circle_marker_dde6acc1ea30a7c600549b11a9bffba9 = L.circleMarker(
+                [5.117, 7.357],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_405776b123e33096205533a970919b70 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cb8f243b47dc0596d4ce123572c8543d = $(`<div id="html_cb8f243b47dc0596d4ce123572c8543d" style="width: 100.0%; height: 100.0%;">Murder</div>`)[0];
+                popup_405776b123e33096205533a970919b70.setContent(html_cb8f243b47dc0596d4ce123572c8543d);
+            
+        
+
+        circle_marker_dde6acc1ea30a7c600549b11a9bffba9.bindPopup(popup_405776b123e33096205533a970919b70)
+        ;
+
+        
+    
+    
+            var circle_marker_65f871ff4d4d39e4178ad38817d66fdb = L.circleMarker(
+                [5.133, 7.36],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_b361deb6549f4b170d34ee6706be2683 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b440ee5d5bbfbd4ce3233539bbfd66fc = $(`<div id="html_b440ee5d5bbfbd4ce3233539bbfd66fc" style="width: 100.0%; height: 100.0%;">Pickpocketting</div>`)[0];
+                popup_b361deb6549f4b170d34ee6706be2683.setContent(html_b440ee5d5bbfbd4ce3233539bbfd66fc);
+            
+        
+
+        circle_marker_65f871ff4d4d39e4178ad38817d66fdb.bindPopup(popup_b361deb6549f4b170d34ee6706be2683)
+        ;
+
+        
+    
+    
+            var circle_marker_d8b8c1dcd25834c1a464f9758f2f8745 = L.circleMarker(
+                [5.144, 7.344],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_ea81577a750a0330ab491a570dc84f00 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_27652285e32384fa1473f6c3483301ca = $(`<div id="html_27652285e32384fa1473f6c3483301ca" style="width: 100.0%; height: 100.0%;">Domestic violence</div>`)[0];
+                popup_ea81577a750a0330ab491a570dc84f00.setContent(html_27652285e32384fa1473f6c3483301ca);
+            
+        
+
+        circle_marker_d8b8c1dcd25834c1a464f9758f2f8745.bindPopup(popup_ea81577a750a0330ab491a570dc84f00)
+        ;
+
+        
+    
+    
+            var circle_marker_b443ededbefe936a2205baf2b0747336 = L.circleMarker(
+                [5.143, 7.351],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f00427281974ed8e5f7753017f5d675a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_71cfe3892f5e87c1afad17b99b436919 = $(`<div id="html_71cfe3892f5e87c1afad17b99b436919" style="width: 100.0%; height: 100.0%;">Ambush</div>`)[0];
+                popup_f00427281974ed8e5f7753017f5d675a.setContent(html_71cfe3892f5e87c1afad17b99b436919);
+            
+        
+
+        circle_marker_b443ededbefe936a2205baf2b0747336.bindPopup(popup_f00427281974ed8e5f7753017f5d675a)
+        ;
+
+        
+    
+    
+            var circle_marker_f56ee58b1572706e12095da714239e6e = L.circleMarker(
+                [5.14, 7.348],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_e8a21e1dcd82f3532d577909c0bd927d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3813b920a08b323b29f872d54d74d297 = $(`<div id="html_3813b920a08b323b29f872d54d74d297" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_e8a21e1dcd82f3532d577909c0bd927d.setContent(html_3813b920a08b323b29f872d54d74d297);
+            
+        
+
+        circle_marker_f56ee58b1572706e12095da714239e6e.bindPopup(popup_e8a21e1dcd82f3532d577909c0bd927d)
+        ;
+
+        
+    
+    
+            var circle_marker_0e5929634bfadf4231926e3ea14464ec = L.circleMarker(
+                [5.1172, 7.3615],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_148940d5e5e698828d6465d9f8859c0f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_866dfc76065a39ac4843ee18729ab210 = $(`<div id="html_866dfc76065a39ac4843ee18729ab210" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_148940d5e5e698828d6465d9f8859c0f.setContent(html_866dfc76065a39ac4843ee18729ab210);
+            
+        
+
+        circle_marker_0e5929634bfadf4231926e3ea14464ec.bindPopup(popup_148940d5e5e698828d6465d9f8859c0f)
+        ;
+
+        
+    
+    
+            var circle_marker_26786ed05f64e1c20a03cca225834afc = L.circleMarker(
+                [5.1203, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_8a0dfad48831ee71e0c4b005bd08e2aa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6d4568bd3f2a6ef2e935aa04e8acdeeb = $(`<div id="html_6d4568bd3f2a6ef2e935aa04e8acdeeb" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_8a0dfad48831ee71e0c4b005bd08e2aa.setContent(html_6d4568bd3f2a6ef2e935aa04e8acdeeb);
+            
+        
+
+        circle_marker_26786ed05f64e1c20a03cca225834afc.bindPopup(popup_8a0dfad48831ee71e0c4b005bd08e2aa)
+        ;
+
+        
+    
+    
+            var circle_marker_82fa0140266994947a6fd871ef96387f = L.circleMarker(
+                [5.1203, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_828776f60e5a87a1f5862a8e38be07fc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_427bf4cf750cc109059e9bf9139361ec = $(`<div id="html_427bf4cf750cc109059e9bf9139361ec" style="width: 100.0%; height: 100.0%;">Homicide</div>`)[0];
+                popup_828776f60e5a87a1f5862a8e38be07fc.setContent(html_427bf4cf750cc109059e9bf9139361ec);
+            
+        
+
+        circle_marker_82fa0140266994947a6fd871ef96387f.bindPopup(popup_828776f60e5a87a1f5862a8e38be07fc)
+        ;
+
+        
+    
+    
+            var circle_marker_6d2937f34fb9ef47e72bdcd82b10111f = L.circleMarker(
+                [5.1604, 7.3361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_320c37685eb20178208940d710b922a7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3ccea7626cf76c89cc2c691ab978b999 = $(`<div id="html_3ccea7626cf76c89cc2c691ab978b999" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_320c37685eb20178208940d710b922a7.setContent(html_3ccea7626cf76c89cc2c691ab978b999);
+            
+        
+
+        circle_marker_6d2937f34fb9ef47e72bdcd82b10111f.bindPopup(popup_320c37685eb20178208940d710b922a7)
+        ;
+
+        
+    
+    
+            var circle_marker_eda2489e12d01770f865f44a70577582 = L.circleMarker(
+                [5.0814, 7.3308],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_8ed9bd8d3c0c3f3564dc1ad493328790 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_be78b50ed8b33606f1196a7ca0ec5da4 = $(`<div id="html_be78b50ed8b33606f1196a7ca0ec5da4" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_8ed9bd8d3c0c3f3564dc1ad493328790.setContent(html_be78b50ed8b33606f1196a7ca0ec5da4);
+            
+        
+
+        circle_marker_eda2489e12d01770f865f44a70577582.bindPopup(popup_8ed9bd8d3c0c3f3564dc1ad493328790)
+        ;
+
+        
+    
+    
+            var circle_marker_c2c663358b1bd84d12d2e7c61a2fdd67 = L.circleMarker(
+                [5.1236, 7.3998],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_d0de55a3a2010e22d425835f03703bfd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eae83946fe4e63c722d08b958c656446 = $(`<div id="html_eae83946fe4e63c722d08b958c656446" style="width: 100.0%; height: 100.0%;">Kidnapping</div>`)[0];
+                popup_d0de55a3a2010e22d425835f03703bfd.setContent(html_eae83946fe4e63c722d08b958c656446);
+            
+        
+
+        circle_marker_c2c663358b1bd84d12d2e7c61a2fdd67.bindPopup(popup_d0de55a3a2010e22d425835f03703bfd)
+        ;
+
+        
+    
+    
+            var circle_marker_0993e6170094df14f367c9c6a192c585 = L.circleMarker(
+                [5.0814, 7.3308],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_25c3e7f03c56184be8be1a01554dd652 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59f93b83f95cbbc6e4e8780b1f89ab01 = $(`<div id="html_59f93b83f95cbbc6e4e8780b1f89ab01" style="width: 100.0%; height: 100.0%;">Homicide</div>`)[0];
+                popup_25c3e7f03c56184be8be1a01554dd652.setContent(html_59f93b83f95cbbc6e4e8780b1f89ab01);
+            
+        
+
+        circle_marker_0993e6170094df14f367c9c6a192c585.bindPopup(popup_25c3e7f03c56184be8be1a01554dd652)
+        ;
+
+        
+    
+    
+            var circle_marker_20922835d300466533cd68581f39e497 = L.circleMarker(
+                [5.1045, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_0d7782996690040141fd7128947305d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_29398d2f0e3acba8ec9796ea9f67646b = $(`<div id="html_29398d2f0e3acba8ec9796ea9f67646b" style="width: 100.0%; height: 100.0%;">Public Disorder/Riot</div>`)[0];
+                popup_0d7782996690040141fd7128947305d3.setContent(html_29398d2f0e3acba8ec9796ea9f67646b);
+            
+        
+
+        circle_marker_20922835d300466533cd68581f39e497.bindPopup(popup_0d7782996690040141fd7128947305d3)
+        ;
+
+        
+    
+    
+            var circle_marker_89bb3fb4c52afdb382e0f45ca5613983 = L.circleMarker(
+                [5.1172, 7.3615],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_10ab3979dc320aedd02502565bf6650a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e053bac0801e15a3e48eb447bc799fec = $(`<div id="html_e053bac0801e15a3e48eb447bc799fec" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_10ab3979dc320aedd02502565bf6650a.setContent(html_e053bac0801e15a3e48eb447bc799fec);
+            
+        
+
+        circle_marker_89bb3fb4c52afdb382e0f45ca5613983.bindPopup(popup_10ab3979dc320aedd02502565bf6650a)
+        ;
+
+        
+    
+    
+            var circle_marker_88d909662a8eb74a34c3b408d8bc9e9d = L.circleMarker(
+                [5.1203, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_32a1ba3c8d8345157b065b3da2dbed2d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_80194b4b91fb59fff913c728494e839f = $(`<div id="html_80194b4b91fb59fff913c728494e839f" style="width: 100.0%; height: 100.0%;">Rape</div>`)[0];
+                popup_32a1ba3c8d8345157b065b3da2dbed2d.setContent(html_80194b4b91fb59fff913c728494e839f);
+            
+        
+
+        circle_marker_88d909662a8eb74a34c3b408d8bc9e9d.bindPopup(popup_32a1ba3c8d8345157b065b3da2dbed2d)
+        ;
+
+        
+    
+    
+            var circle_marker_9cb082eb69579b0bfb5ff7e899308bd3 = L.circleMarker(
+                [5.1635, 7.3759],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2eda70f38654280a2d7e7bd55b7bef8e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69dc8a2263a69a9e457a99f904630483 = $(`<div id="html_69dc8a2263a69a9e457a99f904630483" style="width: 100.0%; height: 100.0%;">Police Attack/Homicide</div>`)[0];
+                popup_2eda70f38654280a2d7e7bd55b7bef8e.setContent(html_69dc8a2263a69a9e457a99f904630483);
+            
+        
+
+        circle_marker_9cb082eb69579b0bfb5ff7e899308bd3.bindPopup(popup_2eda70f38654280a2d7e7bd55b7bef8e)
+        ;
+
+        
+    
+    
+            var circle_marker_62f9c89de3efcb95654bde804f7259c1 = L.circleMarker(
+                [5.1172, 7.3615],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_54b542ec3fcf50add1a9521092cd74eb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a6ded51290b0de41db6eeb7e69b6d36a = $(`<div id="html_a6ded51290b0de41db6eeb7e69b6d36a" style="width: 100.0%; height: 100.0%;">Homicide</div>`)[0];
+                popup_54b542ec3fcf50add1a9521092cd74eb.setContent(html_a6ded51290b0de41db6eeb7e69b6d36a);
+            
+        
+
+        circle_marker_62f9c89de3efcb95654bde804f7259c1.bindPopup(popup_54b542ec3fcf50add1a9521092cd74eb)
+        ;
+
+        
+    
+    
+            var circle_marker_c3616655d1943ce8e61b2201a7e72853 = L.circleMarker(
+                [5.1172, 7.3615],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_583255b49c348160e9e0bb869f422dca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d8206e9e4b9e170865af64c9958633b = $(`<div id="html_9d8206e9e4b9e170865af64c9958633b" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_583255b49c348160e9e0bb869f422dca.setContent(html_9d8206e9e4b9e170865af64c9958633b);
+            
+        
+
+        circle_marker_c3616655d1943ce8e61b2201a7e72853.bindPopup(popup_583255b49c348160e9e0bb869f422dca)
+        ;
+
+        
+    
+    
+            var circle_marker_afaf738f5cdbff8c3406da6e00a8c05f = L.circleMarker(
+                [5.1262, 7.3984],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_d2f504ecaee6c055733dc7b84babb9c9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_38f834d7473cb417a9328bed55e669a5 = $(`<div id="html_38f834d7473cb417a9328bed55e669a5" style="width: 100.0%; height: 100.0%;">Robbery/Homicide</div>`)[0];
+                popup_d2f504ecaee6c055733dc7b84babb9c9.setContent(html_38f834d7473cb417a9328bed55e669a5);
+            
+        
+
+        circle_marker_afaf738f5cdbff8c3406da6e00a8c05f.bindPopup(popup_d2f504ecaee6c055733dc7b84babb9c9)
+        ;
+
+        
+    
+    
+            var circle_marker_52a57e5c55ec4dd5dd0a723d842b1e3a = L.circleMarker(
+                [5.1203, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_213e85d85f402018f5803f8f02833779 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_48372b920173554feb39901ede33767d = $(`<div id="html_48372b920173554feb39901ede33767d" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_213e85d85f402018f5803f8f02833779.setContent(html_48372b920173554feb39901ede33767d);
+            
+        
+
+        circle_marker_52a57e5c55ec4dd5dd0a723d842b1e3a.bindPopup(popup_213e85d85f402018f5803f8f02833779)
+        ;
+
+        
+    
+    
+            var circle_marker_01510fb0a75c5ca916596e3d9e898d95 = L.circleMarker(
+                [5.1735, 7.3661],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_08e68ff429856a859305db98778f2a43 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_254e3a5fe74b61b54d9fc59482b0ebc5 = $(`<div id="html_254e3a5fe74b61b54d9fc59482b0ebc5" style="width: 100.0%; height: 100.0%;">Public Disorder/Riot</div>`)[0];
+                popup_08e68ff429856a859305db98778f2a43.setContent(html_254e3a5fe74b61b54d9fc59482b0ebc5);
+            
+        
+
+        circle_marker_01510fb0a75c5ca916596e3d9e898d95.bindPopup(popup_08e68ff429856a859305db98778f2a43)
+        ;
+
+        
+    
+    
+            var circle_marker_d241de555538ee174c44594834e37a04 = L.circleMarker(
+                [5.1735, 7.3661],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2aa9ac3d5900509661227de7311e4be0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f70db9ca5b83c6dfc8bcad7522d3eab1 = $(`<div id="html_f70db9ca5b83c6dfc8bcad7522d3eab1" style="width: 100.0%; height: 100.0%;">Public Disorder/Riot</div>`)[0];
+                popup_2aa9ac3d5900509661227de7311e4be0.setContent(html_f70db9ca5b83c6dfc8bcad7522d3eab1);
+            
+        
+
+        circle_marker_d241de555538ee174c44594834e37a04.bindPopup(popup_2aa9ac3d5900509661227de7311e4be0)
+        ;
+
+        
+    
+    
+            var circle_marker_82debb7ee3b5ba89fd97cc03429ea532 = L.circleMarker(
+                [5.1735, 7.3661],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_4b9e12fd80713d8ce4ed2fe6174c93db = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e37da4bfb6911c31c16ef211d37adb5 = $(`<div id="html_7e37da4bfb6911c31c16ef211d37adb5" style="width: 100.0%; height: 100.0%;">Public Disorder/Riot</div>`)[0];
+                popup_4b9e12fd80713d8ce4ed2fe6174c93db.setContent(html_7e37da4bfb6911c31c16ef211d37adb5);
+            
+        
+
+        circle_marker_82debb7ee3b5ba89fd97cc03429ea532.bindPopup(popup_4b9e12fd80713d8ce4ed2fe6174c93db)
+        ;
+
+        
+    
+    
+            var circle_marker_6b7e09a8c693eef39778535a645e786a = L.circleMarker(
+                [5.1203, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_9c14c3dd53b675feb45941e47c524d27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69d8b355744c5173911386e5cc63c9b0 = $(`<div id="html_69d8b355744c5173911386e5cc63c9b0" style="width: 100.0%; height: 100.0%;">Kidnapping</div>`)[0];
+                popup_9c14c3dd53b675feb45941e47c524d27.setContent(html_69d8b355744c5173911386e5cc63c9b0);
+            
+        
+
+        circle_marker_6b7e09a8c693eef39778535a645e786a.bindPopup(popup_9c14c3dd53b675feb45941e47c524d27)
+        ;
+
+        
+    
+    
+            var circle_marker_b67d4c785e9751dae7b8865ec02e6ed1 = L.circleMarker(
+                [5.1635, 7.3759],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_839eada4582d9dea10191f79dfe1cbc0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e6ebb1ae55e330eac95199477d8751d2 = $(`<div id="html_e6ebb1ae55e330eac95199477d8751d2" style="width: 100.0%; height: 100.0%;">Robbery/Homicide</div>`)[0];
+                popup_839eada4582d9dea10191f79dfe1cbc0.setContent(html_e6ebb1ae55e330eac95199477d8751d2);
+            
+        
+
+        circle_marker_b67d4c785e9751dae7b8865ec02e6ed1.bindPopup(popup_839eada4582d9dea10191f79dfe1cbc0)
+        ;
+
+        
+    
+    
+            var circle_marker_0c5c14daeb444843e0968455cfb8262a = L.circleMarker(
+                [5.0814, 7.3308],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_87de5a9aeef369e56e04b72e4e1daab6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ba730ea218b7d2dcf2cfda260c03646d = $(`<div id="html_ba730ea218b7d2dcf2cfda260c03646d" style="width: 100.0%; height: 100.0%;">Police Attack/Homicide</div>`)[0];
+                popup_87de5a9aeef369e56e04b72e4e1daab6.setContent(html_ba730ea218b7d2dcf2cfda260c03646d);
+            
+        
+
+        circle_marker_0c5c14daeb444843e0968455cfb8262a.bindPopup(popup_87de5a9aeef369e56e04b72e4e1daab6)
+        ;
+
+        
+    
+    
+            var circle_marker_91c0ee71880586a2b06454919e1f571f = L.circleMarker(
+                [5.0814, 7.3308],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_8e93e425554095ce1f43e2cd0abfcd32 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ea7045d6532430eb58c62824087f40d = $(`<div id="html_8ea7045d6532430eb58c62824087f40d" style="width: 100.0%; height: 100.0%;">Robbery/Homicide</div>`)[0];
+                popup_8e93e425554095ce1f43e2cd0abfcd32.setContent(html_8ea7045d6532430eb58c62824087f40d);
+            
+        
+
+        circle_marker_91c0ee71880586a2b06454919e1f571f.bindPopup(popup_8e93e425554095ce1f43e2cd0abfcd32)
+        ;
+
+        
+    
+    
+            var circle_marker_7d53f7f0ba92f3a7841e86e5f4719b04 = L.circleMarker(
+                [5.1228, 7.3391],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_092821cd625d63068d5e9467060f7257 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_af2c31e927974debdca64570b3e11f1f = $(`<div id="html_af2c31e927974debdca64570b3e11f1f" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_092821cd625d63068d5e9467060f7257.setContent(html_af2c31e927974debdca64570b3e11f1f);
+            
+        
+
+        circle_marker_7d53f7f0ba92f3a7841e86e5f4719b04.bindPopup(popup_092821cd625d63068d5e9467060f7257)
+        ;
+
+        
+    
+    
+            var circle_marker_44e973ab92bc3e756a783df40e0c8d63 = L.circleMarker(
+                [5.1322, 7.3678],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2554a021c9fcee42d02e4ee68d652096 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_96f8949668829e9fe0e06dd1f885efe4 = $(`<div id="html_96f8949668829e9fe0e06dd1f885efe4" style="width: 100.0%; height: 100.0%;">Robbery/Homicide</div>`)[0];
+                popup_2554a021c9fcee42d02e4ee68d652096.setContent(html_96f8949668829e9fe0e06dd1f885efe4);
+            
+        
+
+        circle_marker_44e973ab92bc3e756a783df40e0c8d63.bindPopup(popup_2554a021c9fcee42d02e4ee68d652096)
+        ;
+
+        
+    
+    
+            var circle_marker_66fc64390b8f05685adb9f13361c6b13 = L.circleMarker(
+                [5.1604, 7.3361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_388e457245ebbfbd4654178bb62be759 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b9eeb34ae67da6f5833b917a4fd343d = $(`<div id="html_5b9eeb34ae67da6f5833b917a4fd343d" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_388e457245ebbfbd4654178bb62be759.setContent(html_5b9eeb34ae67da6f5833b917a4fd343d);
+            
+        
+
+        circle_marker_66fc64390b8f05685adb9f13361c6b13.bindPopup(popup_388e457245ebbfbd4654178bb62be759)
+        ;
+
+        
+    
+    
+            var circle_marker_334f652cb16fe2b45839dcaa46986b8a = L.circleMarker(
+                [5.0814, 7.3308],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_6f66872652833d46a25852fc78ff12eb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f90d4719ed40781559659b357114ce39 = $(`<div id="html_f90d4719ed40781559659b357114ce39" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_6f66872652833d46a25852fc78ff12eb.setContent(html_f90d4719ed40781559659b357114ce39);
+            
+        
+
+        circle_marker_334f652cb16fe2b45839dcaa46986b8a.bindPopup(popup_6f66872652833d46a25852fc78ff12eb)
+        ;
+
+        
+    
+    
+            var circle_marker_775b20db5c6afcaf9c415701bcb655fa = L.circleMarker(
+                [5.1236, 7.3998],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2f5a3ea0ba15def0a0e8ec47bf3d7cff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_27f3adefd48ffeaa303f27c31b9c87db = $(`<div id="html_27f3adefd48ffeaa303f27c31b9c87db" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_2f5a3ea0ba15def0a0e8ec47bf3d7cff.setContent(html_27f3adefd48ffeaa303f27c31b9c87db);
+            
+        
+
+        circle_marker_775b20db5c6afcaf9c415701bcb655fa.bindPopup(popup_2f5a3ea0ba15def0a0e8ec47bf3d7cff)
+        ;
+
+        
+    
+    
+            var circle_marker_207d429841bcab4067a445088111fc42 = L.circleMarker(
+                [5.1604, 7.3361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_36ccda256adaf85dd58587b8bb9a5d34 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_595334584b0699de531e46fa54236e1c = $(`<div id="html_595334584b0699de531e46fa54236e1c" style="width: 100.0%; height: 100.0%;">Police Attack/Homicide</div>`)[0];
+                popup_36ccda256adaf85dd58587b8bb9a5d34.setContent(html_595334584b0699de531e46fa54236e1c);
+            
+        
+
+        circle_marker_207d429841bcab4067a445088111fc42.bindPopup(popup_36ccda256adaf85dd58587b8bb9a5d34)
+        ;
+
+        
+    
+    
+            var circle_marker_8ca3f37bb206101a23e1336720afa080 = L.circleMarker(
+                [5.1635, 7.3759],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f3485700d3ef2c62d67f43717b456c63 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5ee9110dced64787f8b3591d7e94e3ce = $(`<div id="html_5ee9110dced64787f8b3591d7e94e3ce" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_f3485700d3ef2c62d67f43717b456c63.setContent(html_5ee9110dced64787f8b3591d7e94e3ce);
+            
+        
+
+        circle_marker_8ca3f37bb206101a23e1336720afa080.bindPopup(popup_f3485700d3ef2c62d67f43717b456c63)
+        ;
+
+        
+    
+    
+            var circle_marker_b5bfec15fb9a2d2fd8b85139f3af13e7 = L.circleMarker(
+                [5.0814, 7.3308],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_c1a6c6cef6f3c982626d3b9baf2969cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_68dc28f8b8b02ddfb98f5e717be100e9 = $(`<div id="html_68dc28f8b8b02ddfb98f5e717be100e9" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_c1a6c6cef6f3c982626d3b9baf2969cd.setContent(html_68dc28f8b8b02ddfb98f5e717be100e9);
+            
+        
+
+        circle_marker_b5bfec15fb9a2d2fd8b85139f3af13e7.bindPopup(popup_c1a6c6cef6f3c982626d3b9baf2969cd)
+        ;
+
+        
+    
+    
+            var circle_marker_1f63bea3938e2d468e4edacf21b4c438 = L.circleMarker(
+                [5.1735, 7.3661],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_31606df18a619be06739fef5ac6634dc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_32999782779a38c6a8197c39a472b0c0 = $(`<div id="html_32999782779a38c6a8197c39a472b0c0" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_31606df18a619be06739fef5ac6634dc.setContent(html_32999782779a38c6a8197c39a472b0c0);
+            
+        
+
+        circle_marker_1f63bea3938e2d468e4edacf21b4c438.bindPopup(popup_31606df18a619be06739fef5ac6634dc)
+        ;
+
+        
+    
+    
+            var circle_marker_5dacbb17673a0043c002c3227af6c45a = L.circleMarker(
+                [5.1635, 7.3759],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_87bb9c11c5b87ea63c66a175f1c3051f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0705de134af02b4ae231b2a3220c6c20 = $(`<div id="html_0705de134af02b4ae231b2a3220c6c20" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_87bb9c11c5b87ea63c66a175f1c3051f.setContent(html_0705de134af02b4ae231b2a3220c6c20);
+            
+        
+
+        circle_marker_5dacbb17673a0043c002c3227af6c45a.bindPopup(popup_87bb9c11c5b87ea63c66a175f1c3051f)
+        ;
+
+        
+    
+    
+            var circle_marker_6a08a97786636ffed65eaa9a55727cb5 = L.circleMarker(
+                [5.1635, 7.3759],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_23034d0645adfc4e18f48fd0255293dc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a994f80321c38e9532332e210d243f1d = $(`<div id="html_a994f80321c38e9532332e210d243f1d" style="width: 100.0%; height: 100.0%;">Police Attack/Homicide</div>`)[0];
+                popup_23034d0645adfc4e18f48fd0255293dc.setContent(html_a994f80321c38e9532332e210d243f1d);
+            
+        
+
+        circle_marker_6a08a97786636ffed65eaa9a55727cb5.bindPopup(popup_23034d0645adfc4e18f48fd0255293dc)
+        ;
+
+        
+    
+    
+            var circle_marker_b55374eb59988173251cc5e3e8c3f01b = L.circleMarker(
+                [5.1228, 7.3391],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_57171908799e2e21d50ad4bcb50bba94 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e54f98dea37278571585919f30b57ce4 = $(`<div id="html_e54f98dea37278571585919f30b57ce4" style="width: 100.0%; height: 100.0%;">Robbery/Homicide</div>`)[0];
+                popup_57171908799e2e21d50ad4bcb50bba94.setContent(html_e54f98dea37278571585919f30b57ce4);
+            
+        
+
+        circle_marker_b55374eb59988173251cc5e3e8c3f01b.bindPopup(popup_57171908799e2e21d50ad4bcb50bba94)
+        ;
+
+        
+    
+    
+            var circle_marker_bfe3a6a4da5c7900b39f96c1788328f9 = L.circleMarker(
+                [5.0814, 7.3308],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f1d30da2fbff2127cd178e694b83a562 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da7c99ac7447a5bdf09190812b1ac938 = $(`<div id="html_da7c99ac7447a5bdf09190812b1ac938" style="width: 100.0%; height: 100.0%;">Kidnapping</div>`)[0];
+                popup_f1d30da2fbff2127cd178e694b83a562.setContent(html_da7c99ac7447a5bdf09190812b1ac938);
+            
+        
+
+        circle_marker_bfe3a6a4da5c7900b39f96c1788328f9.bindPopup(popup_f1d30da2fbff2127cd178e694b83a562)
+        ;
+
+        
+    
+    
+            var circle_marker_6fd2b6e9b577e2d232d6fa778e454dee = L.circleMarker(
+                [5.1635, 7.3759],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_5947e0fdaedff61c6e4971bca234aecb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e9655ce48a4ed4dca19296306770336e = $(`<div id="html_e9655ce48a4ed4dca19296306770336e" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_5947e0fdaedff61c6e4971bca234aecb.setContent(html_e9655ce48a4ed4dca19296306770336e);
+            
+        
+
+        circle_marker_6fd2b6e9b577e2d232d6fa778e454dee.bindPopup(popup_5947e0fdaedff61c6e4971bca234aecb)
+        ;
+
+        
+    
+    
+            var circle_marker_c43d55b74d3f0fef6ebb2a75ea08ba59 = L.circleMarker(
+                [5.1635, 7.3759],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_b77e0d9f4900d35ee23a7174b5eef134 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d8186afe58853dbfe56ec86bb1b68107 = $(`<div id="html_d8186afe58853dbfe56ec86bb1b68107" style="width: 100.0%; height: 100.0%;">Rape</div>`)[0];
+                popup_b77e0d9f4900d35ee23a7174b5eef134.setContent(html_d8186afe58853dbfe56ec86bb1b68107);
+            
+        
+
+        circle_marker_c43d55b74d3f0fef6ebb2a75ea08ba59.bindPopup(popup_b77e0d9f4900d35ee23a7174b5eef134)
+        ;
+
+        
+    
+    
+            var circle_marker_2418d3b810fbce0182f7335292d2e02a = L.circleMarker(
+                [5.1228, 7.3391],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_0bfae8ee666d3f211e5ed529651db108 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_83d92fa183c8d6836d41e5374bc94d92 = $(`<div id="html_83d92fa183c8d6836d41e5374bc94d92" style="width: 100.0%; height: 100.0%;">Homicide</div>`)[0];
+                popup_0bfae8ee666d3f211e5ed529651db108.setContent(html_83d92fa183c8d6836d41e5374bc94d92);
+            
+        
+
+        circle_marker_2418d3b810fbce0182f7335292d2e02a.bindPopup(popup_0bfae8ee666d3f211e5ed529651db108)
+        ;
+
+        
+    
+    
+            var circle_marker_465e6a47504adc25ae94701a322c98d0 = L.circleMarker(
+                [5.1635, 7.3759],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_20e0c15805ecb5e0c1a79a2842790ae3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_97ffabc71becbbe4a88939a8ed0b2731 = $(`<div id="html_97ffabc71becbbe4a88939a8ed0b2731" style="width: 100.0%; height: 100.0%;">Public Disorder/Riot</div>`)[0];
+                popup_20e0c15805ecb5e0c1a79a2842790ae3.setContent(html_97ffabc71becbbe4a88939a8ed0b2731);
+            
+        
+
+        circle_marker_465e6a47504adc25ae94701a322c98d0.bindPopup(popup_20e0c15805ecb5e0c1a79a2842790ae3)
+        ;
+
+        
+    
+    
+            var circle_marker_0435a6f32cae4fa53fb3e090094ee19e = L.circleMarker(
+                [5.1236, 7.3998],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_7de716ef5322fd4bc65a4e047f4a245a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2ffe300d94b40b875a94710d1cf4d670 = $(`<div id="html_2ffe300d94b40b875a94710d1cf4d670" style="width: 100.0%; height: 100.0%;">Public Disorder/Riot</div>`)[0];
+                popup_7de716ef5322fd4bc65a4e047f4a245a.setContent(html_2ffe300d94b40b875a94710d1cf4d670);
+            
+        
+
+        circle_marker_0435a6f32cae4fa53fb3e090094ee19e.bindPopup(popup_7de716ef5322fd4bc65a4e047f4a245a)
+        ;
+
+        
+    
+    
+            var circle_marker_cdae62380b95316bcf2b099cc43c434a = L.circleMarker(
+                [5.1236, 7.3998],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f180429a5f58dc3739d1d3cea3ca8215 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1098f97913e54b4e30d0eeab4b80b689 = $(`<div id="html_1098f97913e54b4e30d0eeab4b80b689" style="width: 100.0%; height: 100.0%;">Rape</div>`)[0];
+                popup_f180429a5f58dc3739d1d3cea3ca8215.setContent(html_1098f97913e54b4e30d0eeab4b80b689);
+            
+        
+
+        circle_marker_cdae62380b95316bcf2b099cc43c434a.bindPopup(popup_f180429a5f58dc3739d1d3cea3ca8215)
+        ;
+
+        
+    
+    
+            var circle_marker_8d4abe9f907dda7ee3b89f3e35236538 = L.circleMarker(
+                [5.1735, 7.3661],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_e239a479e417a1a3444f3712b99d1db0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ee648aea96ede78002f8f5439805eb21 = $(`<div id="html_ee648aea96ede78002f8f5439805eb21" style="width: 100.0%; height: 100.0%;">Rape</div>`)[0];
+                popup_e239a479e417a1a3444f3712b99d1db0.setContent(html_ee648aea96ede78002f8f5439805eb21);
+            
+        
+
+        circle_marker_8d4abe9f907dda7ee3b89f3e35236538.bindPopup(popup_e239a479e417a1a3444f3712b99d1db0)
+        ;
+
+        
+    
+    
+            var circle_marker_53429c17df7d4674df203b17a325734f = L.circleMarker(
+                [5.1203, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_a693d56a36bbda1f27af077ac401f8c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e92b9771d3dab6a65cc3212765289c59 = $(`<div id="html_e92b9771d3dab6a65cc3212765289c59" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_a693d56a36bbda1f27af077ac401f8c4.setContent(html_e92b9771d3dab6a65cc3212765289c59);
+            
+        
+
+        circle_marker_53429c17df7d4674df203b17a325734f.bindPopup(popup_a693d56a36bbda1f27af077ac401f8c4)
+        ;
+
+        
+    
+    
+            var circle_marker_8e621991ced99faa538f887786815eb9 = L.circleMarker(
+                [5.1652, 7.3742],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_c4113489e92fc6594a0a67e278f3f22f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_40cd2ab711e8173bd72dec01fa4da1f7 = $(`<div id="html_40cd2ab711e8173bd72dec01fa4da1f7" style="width: 100.0%; height: 100.0%;">Police Attack/Homicide</div>`)[0];
+                popup_c4113489e92fc6594a0a67e278f3f22f.setContent(html_40cd2ab711e8173bd72dec01fa4da1f7);
+            
+        
+
+        circle_marker_8e621991ced99faa538f887786815eb9.bindPopup(popup_c4113489e92fc6594a0a67e278f3f22f)
+        ;
+
+        
+    
+    
+            var circle_marker_58444b59f8e56ba1cf764d6da5b944a4 = L.circleMarker(
+                [5.1604, 7.3361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_9e36c3aa71597f987f64314808de1a47 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b9569454ea0d2c940d682743d5d52b96 = $(`<div id="html_b9569454ea0d2c940d682743d5d52b96" style="width: 100.0%; height: 100.0%;">Kidnapping</div>`)[0];
+                popup_9e36c3aa71597f987f64314808de1a47.setContent(html_b9569454ea0d2c940d682743d5d52b96);
+            
+        
+
+        circle_marker_58444b59f8e56ba1cf764d6da5b944a4.bindPopup(popup_9e36c3aa71597f987f64314808de1a47)
+        ;
+
+        
+    
+    
+            var circle_marker_c4d696c25487b2f445d220b7e3e183c7 = L.circleMarker(
+                [5.1203, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_52e47d9f3765386aeeabf662022e8532 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3d44841de75eceb04d329d378908b3ce = $(`<div id="html_3d44841de75eceb04d329d378908b3ce" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_52e47d9f3765386aeeabf662022e8532.setContent(html_3d44841de75eceb04d329d378908b3ce);
+            
+        
+
+        circle_marker_c4d696c25487b2f445d220b7e3e183c7.bindPopup(popup_52e47d9f3765386aeeabf662022e8532)
+        ;
+
+        
+    
+    
+            var circle_marker_f739e6d3507215424874eccd50b08d45 = L.circleMarker(
+                [5.1203, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_d5e1217b16f618d902caa068d0a91cd4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da2848c747d2a707f519762af5363b72 = $(`<div id="html_da2848c747d2a707f519762af5363b72" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_d5e1217b16f618d902caa068d0a91cd4.setContent(html_da2848c747d2a707f519762af5363b72);
+            
+        
+
+        circle_marker_f739e6d3507215424874eccd50b08d45.bindPopup(popup_d5e1217b16f618d902caa068d0a91cd4)
+        ;
+
+        
+    
+    
+            var circle_marker_f8421ebf6d21054fb0c9ea89ff887748 = L.circleMarker(
+                [5.1203, 7.3421],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_d15b10014d6a91ded373d65993f69fd6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c5350712da2224eb05de2944edd1f5f6 = $(`<div id="html_c5350712da2224eb05de2944edd1f5f6" style="width: 100.0%; height: 100.0%;">Rape</div>`)[0];
+                popup_d15b10014d6a91ded373d65993f69fd6.setContent(html_c5350712da2224eb05de2944edd1f5f6);
+            
+        
+
+        circle_marker_f8421ebf6d21054fb0c9ea89ff887748.bindPopup(popup_d15b10014d6a91ded373d65993f69fd6)
+        ;
+
+        
+    
+    
+            var circle_marker_56d18172fa1a8e37cb16b8d378f2a01d = L.circleMarker(
+                [5.1604, 7.3361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_6c61f67bc31fc2295ff776e0330a40fa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3dfd38ad83ca2c149f5e8400c005b7eb = $(`<div id="html_3dfd38ad83ca2c149f5e8400c005b7eb" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_6c61f67bc31fc2295ff776e0330a40fa.setContent(html_3dfd38ad83ca2c149f5e8400c005b7eb);
+            
+        
+
+        circle_marker_56d18172fa1a8e37cb16b8d378f2a01d.bindPopup(popup_6c61f67bc31fc2295ff776e0330a40fa)
+        ;
+
+        
+    
+    
+            var circle_marker_05e94a512a93ca6deb3375d5e507e53f = L.circleMarker(
+                [5.1604, 7.3361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_b93d4e43dadd1736db753f04aba30957 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6c80ce1ae3b80f4cd0c8ac9bdb4bb204 = $(`<div id="html_6c80ce1ae3b80f4cd0c8ac9bdb4bb204" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_b93d4e43dadd1736db753f04aba30957.setContent(html_6c80ce1ae3b80f4cd0c8ac9bdb4bb204);
+            
+        
+
+        circle_marker_05e94a512a93ca6deb3375d5e507e53f.bindPopup(popup_b93d4e43dadd1736db753f04aba30957)
+        ;
+
+        
+    
+    
+            var circle_marker_bd17b48e892b68298cf73419617623b9 = L.circleMarker(
+                [5.1604, 7.3361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_3477b858ba21f40beb0a07c44d7f1272 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0ca8f0c22d42d340ef5a5edfaa5dba32 = $(`<div id="html_0ca8f0c22d42d340ef5a5edfaa5dba32" style="width: 100.0%; height: 100.0%;">Homicide</div>`)[0];
+                popup_3477b858ba21f40beb0a07c44d7f1272.setContent(html_0ca8f0c22d42d340ef5a5edfaa5dba32);
+            
+        
+
+        circle_marker_bd17b48e892b68298cf73419617623b9.bindPopup(popup_3477b858ba21f40beb0a07c44d7f1272)
+        ;
+
+        
+    
+    
+            var circle_marker_56c6b4fddc3dfb7181e9f2483eecfc41 = L.circleMarker(
+                [5.1228, 7.3391],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_bb0fa548e94a2d65ee679f933dbc61e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ea56fca14d9305f9eaf39161618110d9 = $(`<div id="html_ea56fca14d9305f9eaf39161618110d9" style="width: 100.0%; height: 100.0%;">Public Disorder/Riot</div>`)[0];
+                popup_bb0fa548e94a2d65ee679f933dbc61e0.setContent(html_ea56fca14d9305f9eaf39161618110d9);
+            
+        
+
+        circle_marker_56c6b4fddc3dfb7181e9f2483eecfc41.bindPopup(popup_bb0fa548e94a2d65ee679f933dbc61e0)
+        ;
+
+        
+    
+    
+            var circle_marker_a95df2ee28102784e2d776bf3a4b3adb = L.circleMarker(
+                [5.103, 7.366],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_e09357f236d5bf1d7d7cd6e8adcc6d92 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95d2f083ca131e96f42f37754a65da0b = $(`<div id="html_95d2f083ca131e96f42f37754a65da0b" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_e09357f236d5bf1d7d7cd6e8adcc6d92.setContent(html_95d2f083ca131e96f42f37754a65da0b);
+            
+        
+
+        circle_marker_a95df2ee28102784e2d776bf3a4b3adb.bindPopup(popup_e09357f236d5bf1d7d7cd6e8adcc6d92)
+        ;
+
+        
+    
+    
+            var circle_marker_17f1408ac2e30cb5e03bd513c18632b6 = L.circleMarker(
+                [5.112, 7.373],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2ba03104cc971eefe0e545d949ac38ce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f206c4f8cf6b0d829237a3053c552e76 = $(`<div id="html_f206c4f8cf6b0d829237a3053c552e76" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_2ba03104cc971eefe0e545d949ac38ce.setContent(html_f206c4f8cf6b0d829237a3053c552e76);
+            
+        
+
+        circle_marker_17f1408ac2e30cb5e03bd513c18632b6.bindPopup(popup_2ba03104cc971eefe0e545d949ac38ce)
+        ;
+
+        
+    
+    
+            var circle_marker_6e64647bbbd97b64de1f08a0cc70fd3d = L.circleMarker(
+                [5.0985, 7.3575],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_def303e0eefa4eb7f05775cba84455be = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a82c2a4139273be47353fed8e7f81fc = $(`<div id="html_8a82c2a4139273be47353fed8e7f81fc" style="width: 100.0%; height: 100.0%;">Burglary</div>`)[0];
+                popup_def303e0eefa4eb7f05775cba84455be.setContent(html_8a82c2a4139273be47353fed8e7f81fc);
+            
+        
+
+        circle_marker_6e64647bbbd97b64de1f08a0cc70fd3d.bindPopup(popup_def303e0eefa4eb7f05775cba84455be)
+        ;
+
+        
+    
+    
+            var circle_marker_74e22f171cb501b74a95051e52464fc4 = L.circleMarker(
+                [5.099, 7.35],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_0b1db8f2ce10ba2d726ca73ef635949a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1ec5461b5bbd76bc8d5f285bdece032b = $(`<div id="html_1ec5461b5bbd76bc8d5f285bdece032b" style="width: 100.0%; height: 100.0%;">Kidnapping</div>`)[0];
+                popup_0b1db8f2ce10ba2d726ca73ef635949a.setContent(html_1ec5461b5bbd76bc8d5f285bdece032b);
+            
+        
+
+        circle_marker_74e22f171cb501b74a95051e52464fc4.bindPopup(popup_0b1db8f2ce10ba2d726ca73ef635949a)
+        ;
+
+        
+    
+    
+            var circle_marker_87c8635cac3e8da38ecfcd12d2598f7f = L.circleMarker(
+                [5.11, 7.365],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f64504e1db90c1f7ef43d4f82c286762 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_40843590e65a923ceae2604e5960d80a = $(`<div id="html_40843590e65a923ceae2604e5960d80a" style="width: 100.0%; height: 100.0%;">Fraud</div>`)[0];
+                popup_f64504e1db90c1f7ef43d4f82c286762.setContent(html_40843590e65a923ceae2604e5960d80a);
+            
+        
+
+        circle_marker_87c8635cac3e8da38ecfcd12d2598f7f.bindPopup(popup_f64504e1db90c1f7ef43d4f82c286762)
+        ;
+
+        
+    
+    
+            var circle_marker_9b7c7077d1cbfe7c14ac354c527c6aa2 = L.circleMarker(
+                [5.1065, 7.3705],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_98cbd816c8c0d3c431be2155aacaefd1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3d163599cef05f7b713e8e099be7809c = $(`<div id="html_3d163599cef05f7b713e8e099be7809c" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_98cbd816c8c0d3c431be2155aacaefd1.setContent(html_3d163599cef05f7b713e8e099be7809c);
+            
+        
+
+        circle_marker_9b7c7077d1cbfe7c14ac354c527c6aa2.bindPopup(popup_98cbd816c8c0d3c431be2155aacaefd1)
+        ;
+
+        
+    
+    
+            var circle_marker_c2a2723c38eeb41e8ba63f9961b9dd62 = L.circleMarker(
+                [5.105, 7.355],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_e84d97e8912a0e986d9238eb8608c8e6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44381deea44e920cbc2615e5b145e775 = $(`<div id="html_44381deea44e920cbc2615e5b145e775" style="width: 100.0%; height: 100.0%;">Extortion</div>`)[0];
+                popup_e84d97e8912a0e986d9238eb8608c8e6.setContent(html_44381deea44e920cbc2615e5b145e775);
+            
+        
+
+        circle_marker_c2a2723c38eeb41e8ba63f9961b9dd62.bindPopup(popup_e84d97e8912a0e986d9238eb8608c8e6)
+        ;
+
+        
+    
+    
+            var circle_marker_d7988dead46c6fff6dcb4fcd045a6b79 = L.circleMarker(
+                [5.108, 7.368],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_beb0845eb898ae65cc97ce66f971a628 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7506205ac29f583341a6e470a2d8fa30 = $(`<div id="html_7506205ac29f583341a6e470a2d8fa30" style="width: 100.0%; height: 100.0%;">Vandalism</div>`)[0];
+                popup_beb0845eb898ae65cc97ce66f971a628.setContent(html_7506205ac29f583341a6e470a2d8fa30);
+            
+        
+
+        circle_marker_d7988dead46c6fff6dcb4fcd045a6b79.bindPopup(popup_beb0845eb898ae65cc97ce66f971a628)
+        ;
+
+        
+    
+    
+            var circle_marker_f6c7c378081b58a2204c0fbd6193cbd0 = L.circleMarker(
+                [5.1075, 7.362],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2b188cddf50bb8028e74d0c897540d41 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_32af357abd8a7f93e52cdd839f4a1d21 = $(`<div id="html_32af357abd8a7f93e52cdd839f4a1d21" style="width: 100.0%; height: 100.0%;">Armed Robbery</div>`)[0];
+                popup_2b188cddf50bb8028e74d0c897540d41.setContent(html_32af357abd8a7f93e52cdd839f4a1d21);
+            
+        
+
+        circle_marker_f6c7c378081b58a2204c0fbd6193cbd0.bindPopup(popup_2b188cddf50bb8028e74d0c897540d41)
+        ;
+
+        
+    
+    
+            var circle_marker_5ae5143e71b2a1e205a9187a2e0754f2 = L.circleMarker(
+                [5.12, 7.38],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_caa20518c9445a2c24fab0083b56b8f9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ae25b1fc76835b141ed47af1e9b0592 = $(`<div id="html_8ae25b1fc76835b141ed47af1e9b0592" style="width: 100.0%; height: 100.0%;">Cult Clash</div>`)[0];
+                popup_caa20518c9445a2c24fab0083b56b8f9.setContent(html_8ae25b1fc76835b141ed47af1e9b0592);
+            
+        
+
+        circle_marker_5ae5143e71b2a1e205a9187a2e0754f2.bindPopup(popup_caa20518c9445a2c24fab0083b56b8f9)
+        ;
+
+        
+    
+    
+            var circle_marker_1f3c1609c3b3967f9ab05e5dfe946874 = L.circleMarker(
+                [5.1085, 7.3655],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_fc16825b880e7357e0640ccf0bdeb67f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_140508d94eee96f26219eb7b662f9b38 = $(`<div id="html_140508d94eee96f26219eb7b662f9b38" style="width: 100.0%; height: 100.0%;">Pickpocketing</div>`)[0];
+                popup_fc16825b880e7357e0640ccf0bdeb67f.setContent(html_140508d94eee96f26219eb7b662f9b38);
+            
+        
+
+        circle_marker_1f3c1609c3b3967f9ab05e5dfe946874.bindPopup(popup_fc16825b880e7357e0640ccf0bdeb67f)
+        ;
+
+        
+    
+    
+            var circle_marker_4791c499336831ed2402d794202b8ce0 = L.circleMarker(
+                [5.09, 7.35],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_0e02631640fbc576c222ac27ea9e51cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_14b544e7612ca31c89a46fcd623ffd68 = $(`<div id="html_14b544e7612ca31c89a46fcd623ffd68" style="width: 100.0%; height: 100.0%;">Domestic Violence</div>`)[0];
+                popup_0e02631640fbc576c222ac27ea9e51cb.setContent(html_14b544e7612ca31c89a46fcd623ffd68);
+            
+        
+
+        circle_marker_4791c499336831ed2402d794202b8ce0.bindPopup(popup_0e02631640fbc576c222ac27ea9e51cb)
+        ;
+
+        
+    
+    
+            var circle_marker_653da154e0b9fd2e8b8397bf93003003 = L.circleMarker(
+                [5.115, 7.375],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2a585d44aeec87070f0aed24fea129ea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c333d82fad65474fe5663829a45f8c01 = $(`<div id="html_c333d82fad65474fe5663829a45f8c01" style="width: 100.0%; height: 100.0%;">Arson</div>`)[0];
+                popup_2a585d44aeec87070f0aed24fea129ea.setContent(html_c333d82fad65474fe5663829a45f8c01);
+            
+        
+
+        circle_marker_653da154e0b9fd2e8b8397bf93003003.bindPopup(popup_2a585d44aeec87070f0aed24fea129ea)
+        ;
+
+        
+    
+    
+            var circle_marker_7861debbe7fcab489fdf9acc99fbfc23 = L.circleMarker(
+                [5.109, 7.36],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2d315f6dcee2c971533860a6be9d5041 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a565ce15483361dedcb0af5669e4f8e = $(`<div id="html_8a565ce15483361dedcb0af5669e4f8e" style="width: 100.0%; height: 100.0%;">Cybercrime</div>`)[0];
+                popup_2d315f6dcee2c971533860a6be9d5041.setContent(html_8a565ce15483361dedcb0af5669e4f8e);
+            
+        
+
+        circle_marker_7861debbe7fcab489fdf9acc99fbfc23.bindPopup(popup_2d315f6dcee2c971533860a6be9d5041)
+        ;
+
+        
+    
+    
+            var circle_marker_ab3bf0dd8633204511b7831f8c266064 = L.circleMarker(
+                [5.118, 7.372],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f7730bbc3075d623c10e87e07d00f2a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bdf57e87fa13dbf562d6532b290e68cd = $(`<div id="html_bdf57e87fa13dbf562d6532b290e68cd" style="width: 100.0%; height: 100.0%;">Murder</div>`)[0];
+                popup_f7730bbc3075d623c10e87e07d00f2a4.setContent(html_bdf57e87fa13dbf562d6532b290e68cd);
+            
+        
+
+        circle_marker_ab3bf0dd8633204511b7831f8c266064.bindPopup(popup_f7730bbc3075d623c10e87e07d00f2a4)
+        ;
+
+        
+    
+    
+            var circle_marker_9de52c00e5c950a0c60a8410add395ab = L.circleMarker(
+                [5.106, 7.369],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_33d7ba52a8d374fa9b2a551b61d9d800 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0032a9ca1b55c299350dca332179d1f2 = $(`<div id="html_0032a9ca1b55c299350dca332179d1f2" style="width: 100.0%; height: 100.0%;">Child Theft</div>`)[0];
+                popup_33d7ba52a8d374fa9b2a551b61d9d800.setContent(html_0032a9ca1b55c299350dca332179d1f2);
+            
+        
+
+        circle_marker_9de52c00e5c950a0c60a8410add395ab.bindPopup(popup_33d7ba52a8d374fa9b2a551b61d9d800)
+        ;
+
+        
+    
+    
+            var circle_marker_4fdcb6e35a688c2a7555e0f1ee816877 = L.circleMarker(
+                [5.107, 7.361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_68aeb4d29f06ac07cdfa73b9e67fa0fe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ba0007d982641da07dacc801ac999d4 = $(`<div id="html_4ba0007d982641da07dacc801ac999d4" style="width: 100.0%; height: 100.0%;">Car Theft</div>`)[0];
+                popup_68aeb4d29f06ac07cdfa73b9e67fa0fe.setContent(html_4ba0007d982641da07dacc801ac999d4);
+            
+        
+
+        circle_marker_4fdcb6e35a688c2a7555e0f1ee816877.bindPopup(popup_68aeb4d29f06ac07cdfa73b9e67fa0fe)
+        ;
+
+        
+    
+    
+            var circle_marker_5d968af4f3f05ea2da831ec1e53dceeb = L.circleMarker(
+                [5.0995, 7.357],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_e1a2fe302a37c3d02fac0911bd2924dd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ad66927eb03f66762ed1fe1c14889b5e = $(`<div id="html_ad66927eb03f66762ed1fe1c14889b5e" style="width: 100.0%; height: 100.0%;">Drug Possession</div>`)[0];
+                popup_e1a2fe302a37c3d02fac0911bd2924dd.setContent(html_ad66927eb03f66762ed1fe1c14889b5e);
+            
+        
+
+        circle_marker_5d968af4f3f05ea2da831ec1e53dceeb.bindPopup(popup_e1a2fe302a37c3d02fac0911bd2924dd)
+        ;
+
+        
+    
+    
+            var circle_marker_f9333be0a0c3f17d5925b59327223eec = L.circleMarker(
+                [5.111, 7.37],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_b3d225a2104d63a09c01674c43621107 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5f0aaafe715425a9b8fce6524d9270cf = $(`<div id="html_5f0aaafe715425a9b8fce6524d9270cf" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_b3d225a2104d63a09c01674c43621107.setContent(html_5f0aaafe715425a9b8fce6524d9270cf);
+            
+        
+
+        circle_marker_f9333be0a0c3f17d5925b59327223eec.bindPopup(popup_b3d225a2104d63a09c01674c43621107)
+        ;
+
+        
+    
+    
+            var circle_marker_75c3135880b8ef5a6428d7de87ed1859 = L.circleMarker(
+                [5.08, 7.34],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_5f7a22ae9d6b8669fc4434182966c732 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f349b64055575d0f30f731b0e160e567 = $(`<div id="html_f349b64055575d0f30f731b0e160e567" style="width: 100.0%; height: 100.0%;">Kidnapping</div>`)[0];
+                popup_5f7a22ae9d6b8669fc4434182966c732.setContent(html_f349b64055575d0f30f731b0e160e567);
+            
+        
+
+        circle_marker_75c3135880b8ef5a6428d7de87ed1859.bindPopup(popup_5f7a22ae9d6b8669fc4434182966c732)
+        ;
+
+        
+    
+    
+            var circle_marker_07711626502ce132585a226211c5a2c5 = L.circleMarker(
+                [5.1055, 7.3655],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_eff8d7a16ea83eeb7f905c62ab830e22 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8b706039d5399c34a3b01bfe8719b2c1 = $(`<div id="html_8b706039d5399c34a3b01bfe8719b2c1" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_eff8d7a16ea83eeb7f905c62ab830e22.setContent(html_8b706039d5399c34a3b01bfe8719b2c1);
+            
+        
+
+        circle_marker_07711626502ce132585a226211c5a2c5.bindPopup(popup_eff8d7a16ea83eeb7f905c62ab830e22)
+        ;
+
+        
+    
+    
+            var circle_marker_c59bd7bb97f247fa37a58bb08d596896 = L.circleMarker(
+                [5.1045, 7.3625],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f40c76b254e43629347ddf09baf9ecf8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0ac7ad1e2ef816ec07b55d608f0deb0b = $(`<div id="html_0ac7ad1e2ef816ec07b55d608f0deb0b" style="width: 100.0%; height: 100.0%;">Burglary</div>`)[0];
+                popup_f40c76b254e43629347ddf09baf9ecf8.setContent(html_0ac7ad1e2ef816ec07b55d608f0deb0b);
+            
+        
+
+        circle_marker_c59bd7bb97f247fa37a58bb08d596896.bindPopup(popup_f40c76b254e43629347ddf09baf9ecf8)
+        ;
+
+        
+    
+    
+            var circle_marker_9ab5093a6d816564910adbc75107f6a2 = L.circleMarker(
+                [5.13, 7.39],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_dfd1b2e862da1bde356f9599b6946f7a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aaf2ddb2e5839dd4cd7103a07fe6f240 = $(`<div id="html_aaf2ddb2e5839dd4cd7103a07fe6f240" style="width: 100.0%; height: 100.0%;">Extortion</div>`)[0];
+                popup_dfd1b2e862da1bde356f9599b6946f7a.setContent(html_aaf2ddb2e5839dd4cd7103a07fe6f240);
+            
+        
+
+        circle_marker_9ab5093a6d816564910adbc75107f6a2.bindPopup(popup_dfd1b2e862da1bde356f9599b6946f7a)
+        ;
+
+        
+    
+    
+            var circle_marker_ebbface33c4d2ceb3abd86630d94f7ca = L.circleMarker(
+                [5.115, 7.38],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_95ac5ef416aa4c63c00bc5080436a031 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4320191199e6da428f3a16e967c1eb2b = $(`<div id="html_4320191199e6da428f3a16e967c1eb2b" style="width: 100.0%; height: 100.0%;">Fraud</div>`)[0];
+                popup_95ac5ef416aa4c63c00bc5080436a031.setContent(html_4320191199e6da428f3a16e967c1eb2b);
+            
+        
+
+        circle_marker_ebbface33c4d2ceb3abd86630d94f7ca.bindPopup(popup_95ac5ef416aa4c63c00bc5080436a031)
+        ;
+
+        
+    
+    
+            var circle_marker_528fb77d5bf31b30a1a118a1c494f66b = L.circleMarker(
+                [5.107, 7.364],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_4616d89803b58c6dddb6717a40163fad = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_768e50fa17781942562a874c8a4aa650 = $(`<div id="html_768e50fa17781942562a874c8a4aa650" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_4616d89803b58c6dddb6717a40163fad.setContent(html_768e50fa17781942562a874c8a4aa650);
+            
+        
+
+        circle_marker_528fb77d5bf31b30a1a118a1c494f66b.bindPopup(popup_4616d89803b58c6dddb6717a40163fad)
+        ;
+
+        
+    
+    
+            var circle_marker_3db94e59d880fcb72cc3755754423d04 = L.circleMarker(
+                [5.1125, 7.3735],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_5f8b3dcaef874eb9ecae1578bbe975a3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4185d331b867fb2bfbdd7e86cded480e = $(`<div id="html_4185d331b867fb2bfbdd7e86cded480e" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_5f8b3dcaef874eb9ecae1578bbe975a3.setContent(html_4185d331b867fb2bfbdd7e86cded480e);
+            
+        
+
+        circle_marker_3db94e59d880fcb72cc3755754423d04.bindPopup(popup_5f8b3dcaef874eb9ecae1578bbe975a3)
+        ;
+
+        
+    
+    
+            var circle_marker_2cc11c7803b8dab44bb197662cb36e11 = L.circleMarker(
+                [5.106, 7.368],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_6d1203a212e9d99c9a4d3018db5638be = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_00ce09beaa6b8091f6658e7cc8eee8e3 = $(`<div id="html_00ce09beaa6b8091f6658e7cc8eee8e3" style="width: 100.0%; height: 100.0%;">Vandalism</div>`)[0];
+                popup_6d1203a212e9d99c9a4d3018db5638be.setContent(html_00ce09beaa6b8091f6658e7cc8eee8e3);
+            
+        
+
+        circle_marker_2cc11c7803b8dab44bb197662cb36e11.bindPopup(popup_6d1203a212e9d99c9a4d3018db5638be)
+        ;
+
+        
+    
+    
+            var circle_marker_3933c1fdf0fae90f9978b63482d4e558 = L.circleMarker(
+                [5.108, 7.367],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_cd8ec3cce1286699c26db68267d4a7ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ecf74d4ac1e1b651ba11d2be484bf5f = $(`<div id="html_8ecf74d4ac1e1b651ba11d2be484bf5f" style="width: 100.0%; height: 100.0%;">Cybercrime</div>`)[0];
+                popup_cd8ec3cce1286699c26db68267d4a7ef.setContent(html_8ecf74d4ac1e1b651ba11d2be484bf5f);
+            
+        
+
+        circle_marker_3933c1fdf0fae90f9978b63482d4e558.bindPopup(popup_cd8ec3cce1286699c26db68267d4a7ef)
+        ;
+
+        
+    
+    
+            var circle_marker_877ee48eb792d20ec18b872ca6bd09dc = L.circleMarker(
+                [5.121, 7.381],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_98a0324ac898d6116f1a58eddb19d203 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b1505a41c7b52804b9a90512703e1527 = $(`<div id="html_b1505a41c7b52804b9a90512703e1527" style="width: 100.0%; height: 100.0%;">Kidnapping</div>`)[0];
+                popup_98a0324ac898d6116f1a58eddb19d203.setContent(html_b1505a41c7b52804b9a90512703e1527);
+            
+        
+
+        circle_marker_877ee48eb792d20ec18b872ca6bd09dc.bindPopup(popup_98a0324ac898d6116f1a58eddb19d203)
+        ;
+
+        
+    
+    
+            var circle_marker_cc6d5325a51be43ea048cf010b4eb641 = L.circleMarker(
+                [5.12, 7.37],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_330036a3311b74eb179bb7f9e18d9f5a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ce88ebe6a9c6aefc1b675cc53023259 = $(`<div id="html_8ce88ebe6a9c6aefc1b675cc53023259" style="width: 100.0%; height: 100.0%;">Cult Activity</div>`)[0];
+                popup_330036a3311b74eb179bb7f9e18d9f5a.setContent(html_8ce88ebe6a9c6aefc1b675cc53023259);
+            
+        
+
+        circle_marker_cc6d5325a51be43ea048cf010b4eb641.bindPopup(popup_330036a3311b74eb179bb7f9e18d9f5a)
+        ;
+
+        
+    
+    
+            var circle_marker_6e10e55fc2e5377dd523752e67ebd5a5 = L.circleMarker(
+                [5.099, 7.36],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_019005a774cd21ded4725979c77b4aa6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_499b19d1226448f3867f8aeb9d5366df = $(`<div id="html_499b19d1226448f3867f8aeb9d5366df" style="width: 100.0%; height: 100.0%;">Extortion</div>`)[0];
+                popup_019005a774cd21ded4725979c77b4aa6.setContent(html_499b19d1226448f3867f8aeb9d5366df);
+            
+        
+
+        circle_marker_6e10e55fc2e5377dd523752e67ebd5a5.bindPopup(popup_019005a774cd21ded4725979c77b4aa6)
+        ;
+
+        
+    
+    
+            var circle_marker_e5ab592f39d333ac75d681a56d16026b = L.circleMarker(
+                [5.1, 7.35],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_12f9c6a47f2c3341100a44014386c6d6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9834b0c7444f7a224c97ee5a385e5be = $(`<div id="html_a9834b0c7444f7a224c97ee5a385e5be" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_12f9c6a47f2c3341100a44014386c6d6.setContent(html_a9834b0c7444f7a224c97ee5a385e5be);
+            
+        
+
+        circle_marker_e5ab592f39d333ac75d681a56d16026b.bindPopup(popup_12f9c6a47f2c3341100a44014386c6d6)
+        ;
+
+        
+    
+    
+            var circle_marker_4051f96084a072208d4ac7b74423fcc8 = L.circleMarker(
+                [5.1035, 7.367],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_73e77e4429592164425d8d46fa60da3a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c5bc0e64e3ffbbbd93e19204d51b7c88 = $(`<div id="html_c5bc0e64e3ffbbbd93e19204d51b7c88" style="width: 100.0%; height: 100.0%;">Drug Dealing</div>`)[0];
+                popup_73e77e4429592164425d8d46fa60da3a.setContent(html_c5bc0e64e3ffbbbd93e19204d51b7c88);
+            
+        
+
+        circle_marker_4051f96084a072208d4ac7b74423fcc8.bindPopup(popup_73e77e4429592164425d8d46fa60da3a)
+        ;
+
+        
+    
+    
+            var circle_marker_bab9d596e90f6147195b8a35889c7090 = L.circleMarker(
+                [5.092, 7.352],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_d03ad4df405213bb8f538cfdb04ccb74 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_386452e9cd2a10b6ecb2cdc672591a40 = $(`<div id="html_386452e9cd2a10b6ecb2cdc672591a40" style="width: 100.0%; height: 100.0%;">Burglary</div>`)[0];
+                popup_d03ad4df405213bb8f538cfdb04ccb74.setContent(html_386452e9cd2a10b6ecb2cdc672591a40);
+            
+        
+
+        circle_marker_bab9d596e90f6147195b8a35889c7090.bindPopup(popup_d03ad4df405213bb8f538cfdb04ccb74)
+        ;
+
+        
+    
+    
+            var circle_marker_80e401dc1b87bcb7cf746a6beabb357b = L.circleMarker(
+                [5.1185, 7.374],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_bd7b0a76b04f67ff48e34ed2455c116d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_807ee3e0a4e8866aa585428e0856f098 = $(`<div id="html_807ee3e0a4e8866aa585428e0856f098" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_bd7b0a76b04f67ff48e34ed2455c116d.setContent(html_807ee3e0a4e8866aa585428e0856f098);
+            
+        
+
+        circle_marker_80e401dc1b87bcb7cf746a6beabb357b.bindPopup(popup_bd7b0a76b04f67ff48e34ed2455c116d)
+        ;
+
+        
+    
+    
+            var circle_marker_da36e306d518a8a6546fe260b579264f = L.circleMarker(
+                [5.11, 7.36],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_4fa42c421793ed7d5936b91e91f68a2e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_766aa87152b0e3743b5d9bf609d76bcb = $(`<div id="html_766aa87152b0e3743b5d9bf609d76bcb" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_4fa42c421793ed7d5936b91e91f68a2e.setContent(html_766aa87152b0e3743b5d9bf609d76bcb);
+            
+        
+
+        circle_marker_da36e306d518a8a6546fe260b579264f.bindPopup(popup_4fa42c421793ed7d5936b91e91f68a2e)
+        ;
+
+        
+    
+    
+            var circle_marker_f1b75198ef9f2df262e39eb137008c86 = L.circleMarker(
+                [5.095, 7.348],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_8e52a63fa62ca8b7511cbcaef47a9d08 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6b1e7c066661409a430c64bf937c72f = $(`<div id="html_f6b1e7c066661409a430c64bf937c72f" style="width: 100.0%; height: 100.0%;">Car Theft</div>`)[0];
+                popup_8e52a63fa62ca8b7511cbcaef47a9d08.setContent(html_f6b1e7c066661409a430c64bf937c72f);
+            
+        
+
+        circle_marker_f1b75198ef9f2df262e39eb137008c86.bindPopup(popup_8e52a63fa62ca8b7511cbcaef47a9d08)
+        ;
+
+        
+    
+    
+            var circle_marker_bd0a71a3273579e62db89aa4c8bd1e6a = L.circleMarker(
+                [5.1065, 7.3635],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f256709df0d9572ce9b408c6b7ae9205 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_52fe6536a0038e3398c103b61fc478fb = $(`<div id="html_52fe6536a0038e3398c103b61fc478fb" style="width: 100.0%; height: 100.0%;">Kidnapping</div>`)[0];
+                popup_f256709df0d9572ce9b408c6b7ae9205.setContent(html_52fe6536a0038e3398c103b61fc478fb);
+            
+        
+
+        circle_marker_bd0a71a3273579e62db89aa4c8bd1e6a.bindPopup(popup_f256709df0d9572ce9b408c6b7ae9205)
+        ;
+
+        
+    
+    
+            var circle_marker_c3764aad4fb892e37eb6d6a341a176a2 = L.circleMarker(
+                [5.091, 7.351],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_3c98fd4711dfb2796690b2148b44f20b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8767c69d971b0b898386e80ee43012a4 = $(`<div id="html_8767c69d971b0b898386e80ee43012a4" style="width: 100.0%; height: 100.0%;">Fraud</div>`)[0];
+                popup_3c98fd4711dfb2796690b2148b44f20b.setContent(html_8767c69d971b0b898386e80ee43012a4);
+            
+        
+
+        circle_marker_c3764aad4fb892e37eb6d6a341a176a2.bindPopup(popup_3c98fd4711dfb2796690b2148b44f20b)
+        ;
+
+        
+    
+    
+            var circle_marker_b1d41f9c7aa2e9f4ee8c77166d67fec9 = L.circleMarker(
+                [5.1, 7.34],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_01e3b813241fd69a5df52f1b15b04204 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_779ec6fe2cd5ca292b8609a05ab7ffe6 = $(`<div id="html_779ec6fe2cd5ca292b8609a05ab7ffe6" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_01e3b813241fd69a5df52f1b15b04204.setContent(html_779ec6fe2cd5ca292b8609a05ab7ffe6);
+            
+        
+
+        circle_marker_b1d41f9c7aa2e9f4ee8c77166d67fec9.bindPopup(popup_01e3b813241fd69a5df52f1b15b04204)
+        ;
+
+        
+    
+    
+            var circle_marker_082ada1f157f54160542e46339d77f8b = L.circleMarker(
+                [5.093, 7.352],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_31e15d8e5846d4e6aeff86bb2cca08d9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf04e61c65d9155f6ff586cd058468b3 = $(`<div id="html_bf04e61c65d9155f6ff586cd058468b3" style="width: 100.0%; height: 100.0%;">Murder</div>`)[0];
+                popup_31e15d8e5846d4e6aeff86bb2cca08d9.setContent(html_bf04e61c65d9155f6ff586cd058468b3);
+            
+        
+
+        circle_marker_082ada1f157f54160542e46339d77f8b.bindPopup(popup_31e15d8e5846d4e6aeff86bb2cca08d9)
+        ;
+
+        
+    
+    
+            var circle_marker_5a4e64b8c45c1534ca7a91d2a470207c = L.circleMarker(
+                [5.094, 7.353],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_24b6bd7b07fec90ef13c77c6e144056b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f05944540cd3b4626b36a28111e8c2d = $(`<div id="html_0f05944540cd3b4626b36a28111e8c2d" style="width: 100.0%; height: 100.0%;">Arson</div>`)[0];
+                popup_24b6bd7b07fec90ef13c77c6e144056b.setContent(html_0f05944540cd3b4626b36a28111e8c2d);
+            
+        
+
+        circle_marker_5a4e64b8c45c1534ca7a91d2a470207c.bindPopup(popup_24b6bd7b07fec90ef13c77c6e144056b)
+        ;
+
+        
+    
+    
+            var circle_marker_e9078fbbc5158211a4abf46fe5c9ddca = L.circleMarker(
+                [5.1075, 7.3645],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_f3e33dd5af573d54a6916ab7b139c7ee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f8a83acbec59dddfbdcb622167b07b6a = $(`<div id="html_f8a83acbec59dddfbdcb622167b07b6a" style="width: 100.0%; height: 100.0%;">Extortion</div>`)[0];
+                popup_f3e33dd5af573d54a6916ab7b139c7ee.setContent(html_f8a83acbec59dddfbdcb622167b07b6a);
+            
+        
+
+        circle_marker_e9078fbbc5158211a4abf46fe5c9ddca.bindPopup(popup_f3e33dd5af573d54a6916ab7b139c7ee)
+        ;
+
+        
+    
+    
+            var circle_marker_8d39a80470e4d12236b7ed74a860d039 = L.circleMarker(
+                [5.102, 7.3665],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_e6320c0385cf55d54d1960a0dac2ae44 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a5b4e7c88ba759aad32d6a9c8eab6a82 = $(`<div id="html_a5b4e7c88ba759aad32d6a9c8eab6a82" style="width: 100.0%; height: 100.0%;">Cybercrime</div>`)[0];
+                popup_e6320c0385cf55d54d1960a0dac2ae44.setContent(html_a5b4e7c88ba759aad32d6a9c8eab6a82);
+            
+        
+
+        circle_marker_8d39a80470e4d12236b7ed74a860d039.bindPopup(popup_e6320c0385cf55d54d1960a0dac2ae44)
+        ;
+
+        
+    
+    
+            var circle_marker_b6d815d76f2be24dea41b49691f36264 = L.circleMarker(
+                [5.115, 7.37],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_b4d98a604e66fe5ddf2102b1f258fbdb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_25afb10a73e3fa2811bf778357ff20c0 = $(`<div id="html_25afb10a73e3fa2811bf778357ff20c0" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_b4d98a604e66fe5ddf2102b1f258fbdb.setContent(html_25afb10a73e3fa2811bf778357ff20c0);
+            
+        
+
+        circle_marker_b6d815d76f2be24dea41b49691f36264.bindPopup(popup_b4d98a604e66fe5ddf2102b1f258fbdb)
+        ;
+
+        
+    
+    
+            var circle_marker_beec18f9c542a593fd57345a8149305d = L.circleMarker(
+                [5.098, 7.35],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_d2d8922bc7238fb4a11da19a2773cd37 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2110be71389c81bfb66d80b8e62befd3 = $(`<div id="html_2110be71389c81bfb66d80b8e62befd3" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_d2d8922bc7238fb4a11da19a2773cd37.setContent(html_2110be71389c81bfb66d80b8e62befd3);
+            
+        
+
+        circle_marker_beec18f9c542a593fd57345a8149305d.bindPopup(popup_d2d8922bc7238fb4a11da19a2773cd37)
+        ;
+
+        
+    
+    
+            var circle_marker_9d0a4ea8546a32853dd18f1be3f6fd79 = L.circleMarker(
+                [5.1205, 7.3815],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_a1b30c4664bfc1a862234349563e97a3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_166e0e57620c75de4f87738358fcfc1d = $(`<div id="html_166e0e57620c75de4f87738358fcfc1d" style="width: 100.0%; height: 100.0%;">Cult Clash</div>`)[0];
+                popup_a1b30c4664bfc1a862234349563e97a3.setContent(html_166e0e57620c75de4f87738358fcfc1d);
+            
+        
+
+        circle_marker_9d0a4ea8546a32853dd18f1be3f6fd79.bindPopup(popup_a1b30c4664bfc1a862234349563e97a3)
+        ;
+
+        
+    
+    
+            var circle_marker_a061ed5de6bcb52c94228ca395bf4b34 = L.circleMarker(
+                [5.109, 7.368],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_fdabbfab96ac362756e8337793278abf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dfbf99b183e2aee8a6f2ffd88c6be56c = $(`<div id="html_dfbf99b183e2aee8a6f2ffd88c6be56c" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_fdabbfab96ac362756e8337793278abf.setContent(html_dfbf99b183e2aee8a6f2ffd88c6be56c);
+            
+        
+
+        circle_marker_a061ed5de6bcb52c94228ca395bf4b34.bindPopup(popup_fdabbfab96ac362756e8337793278abf)
+        ;
+
+        
+    
+    
+            var circle_marker_fcda70e743b5a3f1d2abe8572e0fd1b3 = L.circleMarker(
+                [5.107, 7.364],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_832ae438a5d218d48694ba69c00f5079 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b32d916f2341c1e3ddd97d1fa541ae8 = $(`<div id="html_5b32d916f2341c1e3ddd97d1fa541ae8" style="width: 100.0%; height: 100.0%;">Theft</div>`)[0];
+                popup_832ae438a5d218d48694ba69c00f5079.setContent(html_5b32d916f2341c1e3ddd97d1fa541ae8);
+            
+        
+
+        circle_marker_fcda70e743b5a3f1d2abe8572e0fd1b3.bindPopup(popup_832ae438a5d218d48694ba69c00f5079)
+        ;
+
+        
+    
+    
+            var circle_marker_b891c5f4f46658f132d3137cc7d9bb26 = L.circleMarker(
+                [5.108, 7.365],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_dcaa62fa2995385c0f88f4cf8f859b97 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_daecb290a787ef5cf0b7d35fecfdbeb9 = $(`<div id="html_daecb290a787ef5cf0b7d35fecfdbeb9" style="width: 100.0%; height: 100.0%;">Burglary</div>`)[0];
+                popup_dcaa62fa2995385c0f88f4cf8f859b97.setContent(html_daecb290a787ef5cf0b7d35fecfdbeb9);
+            
+        
+
+        circle_marker_b891c5f4f46658f132d3137cc7d9bb26.bindPopup(popup_dcaa62fa2995385c0f88f4cf8f859b97)
+        ;
+
+        
+    
+    
+            var circle_marker_a30da2971df7b7bbb6d89009b8916df5 = L.circleMarker(
+                [5.111, 7.361],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_2812888535db2229aee329a703fb2257 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a40c1e23df0cc89fbc4f252583b979e1 = $(`<div id="html_a40c1e23df0cc89fbc4f252583b979e1" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_2812888535db2229aee329a703fb2257.setContent(html_a40c1e23df0cc89fbc4f252583b979e1);
+            
+        
+
+        circle_marker_a30da2971df7b7bbb6d89009b8916df5.bindPopup(popup_2812888535db2229aee329a703fb2257)
+        ;
+
+        
+    
+    
+            var circle_marker_259d8327ec17f68f8c637afeee28588c = L.circleMarker(
+                [5.099, 7.34],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_87caf09b29883a505740b08f9fa3e575 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7bc12a9381fc200c36c4b6f2f0947e5e = $(`<div id="html_7bc12a9381fc200c36c4b6f2f0947e5e" style="width: 100.0%; height: 100.0%;">Assault</div>`)[0];
+                popup_87caf09b29883a505740b08f9fa3e575.setContent(html_7bc12a9381fc200c36c4b6f2f0947e5e);
+            
+        
+
+        circle_marker_259d8327ec17f68f8c637afeee28588c.bindPopup(popup_87caf09b29883a505740b08f9fa3e575)
+        ;
+
+        
+    
+    
+            var circle_marker_06574e79668da9ac16012c22826b10ef = L.circleMarker(
+                [5.104, 7.3675],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_3f8b2129e667b8734a036f9687d59e92 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e58bf9c6794a412fca3a3537b89f2028 = $(`<div id="html_e58bf9c6794a412fca3a3537b89f2028" style="width: 100.0%; height: 100.0%;">Robbery</div>`)[0];
+                popup_3f8b2129e667b8734a036f9687d59e92.setContent(html_e58bf9c6794a412fca3a3537b89f2028);
+            
+        
+
+        circle_marker_06574e79668da9ac16012c22826b10ef.bindPopup(popup_3f8b2129e667b8734a036f9687d59e92)
+        ;
+
+        
+    
+    
+            var circle_marker_1912790a2a217eaa79c7bea9e8c192ce = L.circleMarker(
+                [5.1062952, 7.3668607],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_bef0ab1a2cb821ce99d04a6e50f4432f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e9cfe21862f7b28afd0c1ab008bb6aa1 = $(`<div id="html_e9cfe21862f7b28afd0c1ab008bb6aa1" style="width: 100.0%; height: 100.0%;">Burglary</div>`)[0];
+                popup_bef0ab1a2cb821ce99d04a6e50f4432f.setContent(html_e9cfe21862f7b28afd0c1ab008bb6aa1);
+            
+        
+
+        circle_marker_1912790a2a217eaa79c7bea9e8c192ce.bindPopup(popup_bef0ab1a2cb821ce99d04a6e50f4432f)
+        ;
+
+        
+    
+    
+            var poly_line_98195431bef682cab9ed69bc092677bd = L.polyline(
+                [[5.1064774, 7.3664752], [5.1066306, 7.3650255], [5.1073635, 7.3650882], [5.1075016, 7.3636102], [5.1078609, 7.363634], [5.1082576, 7.3636603], [5.1086316, 7.3636938], [5.1089837, 7.3637253], [5.1090862, 7.3637348], [5.1095037, 7.3637742], [5.1098781, 7.3638086], [5.1100059, 7.3623714], [5.1100483, 7.3623218], [5.1105778, 7.3627722], [5.1106935, 7.36261], [5.1107861, 7.3623137], [5.1107573, 7.3613104], [5.1108876, 7.3607936], [5.1112001, 7.3600808], [5.1112972, 7.3598717], [5.111491, 7.3595211], [5.1116669, 7.3592217], [5.1117435, 7.3590914], [5.1117991, 7.3590065], [5.1120379, 7.3586488], [5.1120962, 7.3585723], [5.112521, 7.3580254], [5.112576, 7.3579578], [5.1131288, 7.3571562], [5.1133106, 7.3568862], [5.1136991, 7.3563377], [5.1137733, 7.3562307], [5.1138338, 7.356144], [5.1141998, 7.3556768], [5.1144971, 7.355296], [5.11459, 7.3551758], [5.1150712, 7.3545428], [5.1154443, 7.3540443], [5.1156873, 7.3537251], [5.1157185, 7.3536841], [5.1160017, 7.3533202], [5.1160317, 7.3532838], [5.1163708, 7.3528336], [5.1165566, 7.3525974], [5.1167621, 7.3523106], [5.1181463, 7.350601], [5.1182379, 7.3505508], [5.118031, 7.3500807], [5.1177327, 7.3493752], [5.1175249, 7.348893], [5.1171627, 7.3480556], [5.1169433, 7.3475653], [5.1167809, 7.3471767], [5.1165183, 7.3465959], [5.1162575, 7.3460192], [5.1159008, 7.3451359], [5.1157133, 7.3446083], [5.1153432, 7.3436381], [5.1151261, 7.3430479], [5.1149225, 7.3424797], [5.1146036, 7.341748], [5.1143677, 7.3412321], [5.1142723, 7.3410286], [5.1141289, 7.3407228], [5.1139017, 7.3402393], [5.1133173, 7.3389745], [5.1129126, 7.3381194], [5.110415, 7.3353752], [5.1095314, 7.3349878], [5.1093508, 7.3349033], [5.1088476, 7.3346305], [5.1082868, 7.3342498], [5.1072643, 7.333442], [5.107173, 7.3324249], [5.1071968, 7.3310218], [5.1071471, 7.3307053], [5.1070453, 7.3299218], [5.1070179, 7.3297125], [5.1069101, 7.3291443], [5.1067783, 7.3281904], [5.1067696, 7.3281159], [5.1067473, 7.3279352], [5.1067266, 7.3276388], [5.1066357, 7.3269136], [5.1065089, 7.3256908], [5.1064655, 7.3241895], [5.1064568, 7.3240104], [5.1063633, 7.3233707], [5.106205, 7.3228296], [5.1061269, 7.3226278], [5.1060093, 7.3223079], [5.1058608, 7.3219798], [5.1056527, 7.3214664], [5.1054597, 7.3210038], [5.1051854, 7.3203911], [5.1049642, 7.3200069], [5.1047259, 7.3196686], [5.1043758, 7.3192514], [5.1027356, 7.3172262], [5.102368, 7.3162602], [5.1022434, 7.3159168], [5.1020003, 7.3152466], [5.1018045, 7.3144818], [5.1017681, 7.314336], [5.1017, 7.3139739], [5.1016293, 7.3133291], [5.1016725, 7.3122678], [5.1017404, 7.311581], [5.1017988, 7.3109897], [5.1018149, 7.3107375], [5.1018523, 7.3102279], [5.1018628, 7.310028], [5.101899, 7.3089373], [5.1018537, 7.3082672], [5.1018375, 7.3079225], [5.1018083, 7.3074813], [5.101779, 7.3069564], [5.1017454, 7.3052547], [5.101666, 7.3039652], [5.1015975, 7.3035801], [5.1015237, 7.3029886], [5.1016974, 7.3011017], [5.1018207, 7.3003697], [5.1019396, 7.2997107], [5.1020416, 7.2991589], [5.1021358, 7.2986402], [5.102238, 7.2980405], [5.1023135, 7.297518], [5.1027447, 7.2950555], [5.1029093, 7.2942187], [5.1030675, 7.2934358], [5.1034916, 7.2913376], [5.1038672, 7.2883162], [5.1038516, 7.2880578], [5.1000233, 7.2776864], [5.099678, 7.2756045], [5.0955882, 7.2651407], [5.0931701, 7.2549936], [5.0936254, 7.247771], [5.0939319, 7.2372798], [5.0937845, 7.235925], [5.0940804, 7.233485], [5.0950111, 7.2263057], [5.0969599, 7.2162323], [5.1084203, 7.2005925], [5.1093988, 7.1906712], [5.1112617, 7.1868648], [5.1113454, 7.1867339], [5.1133669, 7.1838354], [5.1172919, 7.1782742], [5.1296641, 7.1599667], [5.1312241, 7.1547397], [5.133876, 7.1434171], [5.1338956, 7.1433334], [5.1346994, 7.1399013], [5.135404, 7.13695], [5.136164, 7.1344441], [5.1423905, 7.124965], [5.1613153, 7.0958351], [5.1646477, 7.0777614], [5.1628982, 7.0475554], [5.1500005, 7.0228406], [5.1491892, 7.0213214], [5.147259, 7.0175851], [5.145815, 7.0147943], [5.1429997, 7.0093647], [5.1416497, 7.009567], [5.1388481, 7.0100583], [5.1394165, 7.0032783], [5.1391874, 7.0029805], [5.1277855, 6.9967998], [5.1177536, 6.9944687], [5.0948856, 6.9977419], [5.0930766, 7.0076559], [5.0891987, 7.0090923], [5.0810568, 7.0135852], [5.0603631, 7.011966], [5.0587903, 7.0133901], [5.0528805, 7.0153851]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_bb0586fdd9042f5c778e7597f4605fdd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_20a17657f697cf88ce817c2c981c9e24 = $(`<div id="html_20a17657f697cf88ce817c2c981c9e24" style="width: 100.0%; height: 100.0%;">Escape Route</div>`)[0];
+                popup_bb0586fdd9042f5c778e7597f4605fdd.setContent(html_20a17657f697cf88ce817c2c981c9e24);
+            
+        
+
+        poly_line_98195431bef682cab9ed69bc092677bd.bindPopup(popup_bb0586fdd9042f5c778e7597f4605fdd)
+        ;
+
+        
+    
+    
+            var poly_line_e1781d6b0883db343c1e623e9882ff3a = L.polyline(
+                [[5.1267243, 7.3501351], [5.126261, 7.3495856], [5.1259244, 7.349969], [5.1255061, 7.3495102], [5.1245377, 7.3481892], [5.124686, 7.3480699], [5.1240359, 7.347722], [5.123637, 7.3475677], [5.1230172, 7.3476208], [5.1228746, 7.3470707], [5.1215671, 7.3474038], [5.1215369, 7.3471824], [5.1214714, 7.3466114], [5.1214179, 7.3461453], [5.1213396, 7.3457069], [5.1211575, 7.3452321], [5.1211449, 7.3451669], [5.1209793, 7.3447774], [5.1207508, 7.3442128], [5.1206827, 7.343954], [5.1206812, 7.3438509], [5.1203334, 7.3434501], [5.1202471, 7.343209], [5.119583, 7.3417183], [5.1187045, 7.3417724], [5.1173751, 7.3417443], [5.116947, 7.3417199], [5.1163782, 7.3416874], [5.1161692, 7.3416917], [5.1146036, 7.341748], [5.1143677, 7.3412321], [5.1142723, 7.3410286], [5.1141289, 7.3407228], [5.1139017, 7.3402393], [5.1133173, 7.3389745], [5.1129126, 7.3381194], [5.110415, 7.3353752], [5.1095314, 7.3349878], [5.1093508, 7.3349033], [5.1088476, 7.3346305], [5.1082868, 7.3342498], [5.1072643, 7.333442], [5.107173, 7.3324249], [5.1071968, 7.3310218], [5.1071471, 7.3307053], [5.1070453, 7.3299218], [5.1070179, 7.3297125], [5.1069101, 7.3291443], [5.1067783, 7.3281904], [5.1067696, 7.3281159], [5.1067473, 7.3279352], [5.1067266, 7.3276388], [5.1066357, 7.3269136], [5.1065089, 7.3256908], [5.1064655, 7.3241895], [5.1064568, 7.3240104], [5.1063633, 7.3233707], [5.106205, 7.3228296], [5.1061269, 7.3226278], [5.1060093, 7.3223079], [5.1058608, 7.3219798], [5.1056527, 7.3214664], [5.1054597, 7.3210038], [5.1051854, 7.3203911], [5.1049642, 7.3200069], [5.1047259, 7.3196686], [5.1043758, 7.3192514], [5.1027356, 7.3172262], [5.102368, 7.3162602], [5.1022434, 7.3159168], [5.1020003, 7.3152466], [5.1018045, 7.3144818], [5.1017681, 7.314336], [5.1017, 7.3139739], [5.1016293, 7.3133291], [5.1016725, 7.3122678], [5.1017404, 7.311581], [5.1017988, 7.3109897], [5.1018149, 7.3107375], [5.1018523, 7.3102279], [5.1018628, 7.310028], [5.101899, 7.3089373], [5.1018537, 7.3082672], [5.1018375, 7.3079225], [5.1018083, 7.3074813], [5.101779, 7.3069564], [5.1017454, 7.3052547], [5.101666, 7.3039652], [5.1015975, 7.3035801], [5.1015237, 7.3029886], [5.1016974, 7.3011017], [5.1018207, 7.3003697], [5.1019396, 7.2997107], [5.1020416, 7.2991589], [5.1021358, 7.2986402], [5.102238, 7.2980405], [5.1023135, 7.297518], [5.1027447, 7.2950555], [5.1029093, 7.2942187], [5.1030675, 7.2934358], [5.1034916, 7.2913376], [5.1038672, 7.2883162], [5.1038516, 7.2880578], [5.1000233, 7.2776864], [5.099678, 7.2756045], [5.0955882, 7.2651407], [5.0931701, 7.2549936], [5.0936254, 7.247771], [5.0939319, 7.2372798], [5.0937845, 7.235925], [5.0940804, 7.233485], [5.0950111, 7.2263057], [5.0969599, 7.2162323], [5.1084203, 7.2005925], [5.1093988, 7.1906712], [5.1112617, 7.1868648], [5.1113454, 7.1867339], [5.1133669, 7.1838354], [5.1172919, 7.1782742], [5.1296641, 7.1599667], [5.1312241, 7.1547397], [5.133876, 7.1434171], [5.1338956, 7.1433334], [5.1346994, 7.1399013], [5.135404, 7.13695], [5.136164, 7.1344441], [5.1423905, 7.124965], [5.1613153, 7.0958351], [5.1646477, 7.0777614], [5.1628982, 7.0475554], [5.1500005, 7.0228406], [5.1491892, 7.0213214], [5.147259, 7.0175851], [5.145815, 7.0147943], [5.1429997, 7.0093647], [5.1416497, 7.009567], [5.1388481, 7.0100583], [5.1394165, 7.0032783], [5.1391874, 7.0029805], [5.1277855, 6.9967998], [5.1177536, 6.9944687], [5.0948856, 6.9977419], [5.0930766, 7.0076559], [5.0891987, 7.0090923], [5.0810568, 7.0135852], [5.0603631, 7.011966], [5.0587903, 7.0133901], [5.0528805, 7.0153851]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_bfd00d228f61f851e1c041fa595f1924 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b719f5b47614189b1e342e58023aa7e = $(`<div id="html_4b719f5b47614189b1e342e58023aa7e" style="width: 100.0%; height: 100.0%;">Escape Route</div>`)[0];
+                popup_bfd00d228f61f851e1c041fa595f1924.setContent(html_4b719f5b47614189b1e342e58023aa7e);
+            
+        
+
+        poly_line_e1781d6b0883db343c1e623e9882ff3a.bindPopup(popup_bfd00d228f61f851e1c041fa595f1924)
+        ;
+
+        
+    
+    
+            var poly_line_15d18898dbe10218e16b28c10b04c2c1 = L.polyline(
+                [[5.0878598, 7.343215], [5.0874884, 7.3436945], [5.0877001, 7.3438623], [5.0864912, 7.3455011], [5.0845088, 7.3458674], [5.084158, 7.3453288], [5.0839567, 7.3450199], [5.0832175, 7.3439889], [5.0828431, 7.3434703], [5.0827719, 7.3433716], [5.0824583, 7.3429535], [5.0823829, 7.3428529], [5.0822079, 7.3426263], [5.0817174, 7.3420227], [5.0815052, 7.3417465], [5.0830214, 7.3404121], [5.0834211, 7.340096], [5.0840198, 7.3395939], [5.083566, 7.3391734], [5.0860497, 7.3370688], [5.0862935, 7.3349444], [5.0865413, 7.3348707], [5.0863075, 7.3341425], [5.0861459, 7.3335671], [5.0860711, 7.3332627], [5.0856034, 7.3321479], [5.0857558, 7.3320333], [5.0866235, 7.3313808], [5.0860925, 7.3304585], [5.0859629, 7.3302278], [5.0858193, 7.3299619], [5.0854143, 7.3292679], [5.0849203, 7.3283532], [5.0865333, 7.3283762], [5.0865186, 7.3280913], [5.0861913, 7.3280789], [5.0858627, 7.3280768], [5.0856824, 7.3280756], [5.0859375, 7.3269179], [5.0874203, 7.3243417], [5.0879063, 7.3244027], [5.0881776, 7.3225194], [5.0892629, 7.3224542], [5.0892375, 7.3212127], [5.0907761, 7.3205978], [5.0912377, 7.3204104], [5.0919277, 7.3200874], [5.0921798, 7.3198764], [5.0923745, 7.3197205], [5.0928093, 7.3194009], [5.0948768, 7.3180117], [5.0948842, 7.3178729], [5.0961513, 7.3167029], [5.0963064, 7.3165531], [5.0967837, 7.316066], [5.0970576, 7.3157781], [5.0973569, 7.3154636], [5.0981759, 7.3148208], [5.0992013, 7.3142172], [5.0993151, 7.3141694], [5.0997605, 7.3139951], [5.1003156, 7.3137521], [5.1004794, 7.3136838], [5.1006878, 7.3136069], [5.1016293, 7.3133291], [5.1016725, 7.3122678], [5.1017404, 7.311581], [5.1017988, 7.3109897], [5.1018149, 7.3107375], [5.1018523, 7.3102279], [5.1018628, 7.310028], [5.101899, 7.3089373], [5.1018537, 7.3082672], [5.1018375, 7.3079225], [5.1018083, 7.3074813], [5.101779, 7.3069564], [5.1017454, 7.3052547], [5.101666, 7.3039652], [5.1015975, 7.3035801], [5.1015237, 7.3029886], [5.1016974, 7.3011017], [5.1018207, 7.3003697], [5.1019396, 7.2997107], [5.1020416, 7.2991589], [5.1021358, 7.2986402], [5.102238, 7.2980405], [5.1023135, 7.297518], [5.1027447, 7.2950555], [5.1029093, 7.2942187], [5.1030675, 7.2934358], [5.1034916, 7.2913376], [5.1038672, 7.2883162], [5.1038516, 7.2880578], [5.1000233, 7.2776864], [5.099678, 7.2756045], [5.0955882, 7.2651407], [5.0931701, 7.2549936], [5.0936254, 7.247771], [5.0939319, 7.2372798], [5.0937845, 7.235925], [5.0940804, 7.233485], [5.0950111, 7.2263057], [5.0969599, 7.2162323], [5.1084203, 7.2005925], [5.1093988, 7.1906712], [5.1112617, 7.1868648], [5.1113454, 7.1867339], [5.1133669, 7.1838354], [5.1172919, 7.1782742], [5.1296641, 7.1599667], [5.1312241, 7.1547397], [5.133876, 7.1434171], [5.1338956, 7.1433334], [5.1346994, 7.1399013], [5.135404, 7.13695], [5.136164, 7.1344441], [5.1423905, 7.124965], [5.1613153, 7.0958351], [5.1646477, 7.0777614], [5.1628982, 7.0475554], [5.1500005, 7.0228406], [5.1491892, 7.0213214], [5.147259, 7.0175851], [5.145815, 7.0147943], [5.1429997, 7.0093647], [5.1416497, 7.009567], [5.1388481, 7.0100583], [5.1394165, 7.0032783], [5.1391874, 7.0029805], [5.1277855, 6.9967998], [5.1177536, 6.9944687], [5.0948856, 6.9977419], [5.0930766, 7.0076559], [5.0891987, 7.0090923], [5.0810568, 7.0135852], [5.0603631, 7.011966], [5.0587903, 7.0133901], [5.0528805, 7.0153851]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+        var popup_992b8cb687dd61cb3db5dcf3e800c8e3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0e7b694b324911ac0a1e007663f5a6b = $(`<div id="html_a0e7b694b324911ac0a1e007663f5a6b" style="width: 100.0%; height: 100.0%;">Escape Route</div>`)[0];
+                popup_992b8cb687dd61cb3db5dcf3e800c8e3.setContent(html_a0e7b694b324911ac0a1e007663f5a6b);
+            
+        
+
+        poly_line_15d18898dbe10218e16b28c10b04c2c1.bindPopup(popup_992b8cb687dd61cb3db5dcf3e800c8e3)
+        ;
+
+        
+    
+    
+            var marker_c6e8071d534316326ae8a9aa1bad43e5 = L.marker(
+                [5.11954, 7.394206666666666],
+                {
+}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+            var icon_2a95d102add72a809050d5f17f043bde = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b63124d1ba7fd1c3a22b7a18298ba5ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2b39f3cc4b46422489577ec0d601919b = $(`<div id="html_2b39f3cc4b46422489577ec0d601919b" style="width: 100.0%; height: 100.0%;">Cluster 0: Cult Clash</div>`)[0];
+                popup_b63124d1ba7fd1c3a22b7a18298ba5ac.setContent(html_2b39f3cc4b46422489577ec0d601919b);
+            
+        
+
+        marker_c6e8071d534316326ae8a9aa1bad43e5.bindPopup(popup_b63124d1ba7fd1c3a22b7a18298ba5ac)
+        ;
+
+        
+    
+    
+                marker_c6e8071d534316326ae8a9aa1bad43e5.setIcon(icon_2a95d102add72a809050d5f17f043bde);
+            
+    
+            var marker_6df33c893bb5c547128e16ddcbdf704b = L.marker(
+                [5.106688141176471, 7.366448249019609],
+                {
+}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+            var icon_b0e57bac33fb6e311dad21b1a836403c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_44c0f04ba20b10d5b95ba63195d0df9f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_01f6f9b4cf62969b0dfe10b24c08b354 = $(`<div id="html_01f6f9b4cf62969b0dfe10b24c08b354" style="width: 100.0%; height: 100.0%;">Cluster 1: Robbery</div>`)[0];
+                popup_44c0f04ba20b10d5b95ba63195d0df9f.setContent(html_01f6f9b4cf62969b0dfe10b24c08b354);
+            
+        
+
+        marker_6df33c893bb5c547128e16ddcbdf704b.bindPopup(popup_44c0f04ba20b10d5b95ba63195d0df9f)
+        ;
+
+        
+    
+    
+                marker_6df33c893bb5c547128e16ddcbdf704b.setIcon(icon_b0e57bac33fb6e311dad21b1a836403c);
+            
+    
+            var marker_e3aaa9192a60bae4920daf0705608946 = L.marker(
+                [5.164928571428571, 7.360219047619048],
+                {
+}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+            var icon_d6cdc3c7d286965a2ceef972aff55603 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_82c6f4af7e9948557b2e21b0311a5009 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6ac8d52b445262a0ab3da2b91cba4220 = $(`<div id="html_6ac8d52b445262a0ab3da2b91cba4220" style="width: 100.0%; height: 100.0%;">Cluster 2: Theft</div>`)[0];
+                popup_82c6f4af7e9948557b2e21b0311a5009.setContent(html_6ac8d52b445262a0ab3da2b91cba4220);
+            
+        
+
+        marker_e3aaa9192a60bae4920daf0705608946.bindPopup(popup_82c6f4af7e9948557b2e21b0311a5009)
+        ;
+
+        
+    
+    
+                marker_e3aaa9192a60bae4920daf0705608946.setIcon(icon_d6cdc3c7d286965a2ceef972aff55603);
+            
+    
+            var marker_dba1d59f5cd4fc592f87e52c58b969e1 = L.marker(
+                [5.12639696969697, 7.350154545454545],
+                {
+}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+            var icon_d0fa82f7475ea4da6ec36a9bbc7db157 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8458e4e2dcebb67180d52a76ebae853d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_283b71250a42ece0aad952af8ddae69e = $(`<div id="html_283b71250a42ece0aad952af8ddae69e" style="width: 100.0%; height: 100.0%;">Cluster 3: Robbery</div>`)[0];
+                popup_8458e4e2dcebb67180d52a76ebae853d.setContent(html_283b71250a42ece0aad952af8ddae69e);
+            
+        
+
+        marker_dba1d59f5cd4fc592f87e52c58b969e1.bindPopup(popup_8458e4e2dcebb67180d52a76ebae853d)
+        ;
+
+        
+    
+    
+                marker_dba1d59f5cd4fc592f87e52c58b969e1.setIcon(icon_d0fa82f7475ea4da6ec36a9bbc7db157);
+            
+    
+            var marker_9d0369d5c5d56fd0300ed28d0de00e31 = L.marker(
+                [5.08815, 7.342622727272727],
+                {
+}
+            ).addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+            var icon_894ec3549d9df999a457d7ee968422db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_291615dfb7f6a233d448662f6463d870 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_566d48883d4c8453f6c8375e5621a032 = $(`<div id="html_566d48883d4c8453f6c8375e5621a032" style="width: 100.0%; height: 100.0%;">Cluster 4: Assault</div>`)[0];
+                popup_291615dfb7f6a233d448662f6463d870.setContent(html_566d48883d4c8453f6c8375e5621a032);
+            
+        
+
+        marker_9d0369d5c5d56fd0300ed28d0de00e31.bindPopup(popup_291615dfb7f6a233d448662f6463d870)
+        ;
+
+        
+    
+    
+                marker_9d0369d5c5d56fd0300ed28d0de00e31.setIcon(icon_894ec3549d9df999a457d7ee968422db);
+            
+    
+            tile_layer_fe3b3ff95b370ad1913b52e95894b9cd.addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+            heat_map_b16f6d81f8eea6ad6370c311cafbdd4b.addTo(map_a51c37aaa8b304ca0d433eaec2d068d6);
+        
+    
+                marker_c6e8071d534316326ae8a9aa1bad43e5.setIcon(icon_2a95d102add72a809050d5f17f043bde);
+            
+    
+                marker_6df33c893bb5c547128e16ddcbdf704b.setIcon(icon_b0e57bac33fb6e311dad21b1a836403c);
+            
+    
+                marker_e3aaa9192a60bae4920daf0705608946.setIcon(icon_d6cdc3c7d286965a2ceef972aff55603);
+            
+    
+                marker_dba1d59f5cd4fc592f87e52c58b969e1.setIcon(icon_d0fa82f7475ea4da6ec36a9bbc7db157);
+            
+    
+                marker_9d0369d5c5d56fd0300ed28d0de00e31.setIcon(icon_894ec3549d9df999a457d7ee968422db);
+            
+</script>
+</html>

@@ -60,10 +60,10 @@ brain/.env
 secrets.json
 
 # Generated outputs, reports and maps
-reports/
-maps/
-reports/*.pdf
-maps/*.html
+# reports/
+# maps/
+# reports/*.pdf
+# maps/*.html
 
 # Large / binary data and caches (ignore if you store sample data in repo)
 data/*.sqlite
@@ -87,5 +87,4 @@ docker-compose.*.yml
 
 # Custom: keep CSV/.graphml tracked unless you want them ignored (remove these lines to ignore)
 # data/*.csv
-# data/*.graphml
-data/aba_roads.graphml
+data/*.graphml
